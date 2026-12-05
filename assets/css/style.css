@@ -687,6 +687,7 @@ html[data-theme="light"] .katex { color: var(--ink-strong); }
 
 /* ---------- 动效 ---------- */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal:not(.in) { transition-duration: .36s; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- 响应式 ---------- */

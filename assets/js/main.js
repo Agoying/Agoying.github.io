@@ -70,19 +70,24 @@
     });
   }
 
-  /* ---------- 进场动画 ---------- */
+  /* ---------- 进场动画（往下淡入，划回去再退场） ---------- */
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && reveals.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
+        var el = entry.target;
         if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
+          el.style.transitionDelay = el.dataset.delay || '0ms';
+          el.classList.add('in');
+        } else {
+          // 退场不排队，直接收回去
+          el.style.transitionDelay = '0ms';
+          el.classList.remove('in');
         }
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
     reveals.forEach(function (el, i) {
-      el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+      el.dataset.delay = (Math.min(i % 4, 3) * 60) + 'ms';
       io.observe(el);
     });
   } else {
