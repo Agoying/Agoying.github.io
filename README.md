@@ -126,7 +126,8 @@ Agoying.github.io/
 ├─ .nojekyll
 ├─ README.md
 ├─ tools/
-│  └─ update-files.py       ← 按 files/ 目录重建下载表格
+│  ├─ update-files.py       ← 按 files/ 目录重建下载表格
+│  └─ set-domain.ps1        ← 绑定自定义域名 + 解析检查
 ├─ files/                   ← 放要分享的文件，push 后可直接下载
 │  ├─ git-cheatsheet.md
 │  ├─ markdown-cheatsheet.md
@@ -139,15 +140,62 @@ Agoying.github.io/
       └─ favicon.svg
 ```
 
-## 六、自定义域名（可选）
+## 六、换成自己的域名
 
-有自己域名的话：
+站点还是 GitHub 的服务器在跑，只是让域名指向 GitHub Pages —— **不用买服务器、不用备案（指托管在 GitHub 上，域名本身按你注册商要求走）**。
 
-1. 仓库根目录新建 `CNAME` 文件，内容写你的域名，例如 `agoying.dev`
-2. 域名 DNS 添加解析：
-   - 根域名 `A` 记录 → `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`
-   - 或 `www` 的 `CNAME` → `agoying.github.io`
-3. Settings → Pages → Custom domain 填域名，勾选 **Enforce HTTPS**
+### 0. 先想清楚用哪种
+
+| 想要的样子 | 记录类型 | 说明 |
+| --- | --- | --- |
+| `example.com`（根域名） | 4 条 A + 可选 4 条 AAAA | 最常用，也最省心 |
+| `www.example.com` | 1 条 CNAME | 只配 CNAME，不用记 IP |
+| `home.example.com`（任意子域名） | 1 条 CNAME | 适合挂子项目、子站 |
+
+### 1. 一条命令写 CNAME + 告诉你加什么解析
+
+仓库里带了脚本，`-DryRun` 只看不改：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/set-domain.ps1 -Domain 你的域名 -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/set-domain.ps1 -Domain 你的域名
+```
+
+它会：写根目录 `CNAME`（只一行域名）→ 打印该加的 DNS 记录 → 提交并推送。
+
+根域名的四条 A 记录：
+
+```
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
+
+`www` 用 CNAME 指向 `agoying.github.io`。
+
+### 2. 去域名商加记录
+
+- **阿里云 / 腾讯云 / 华为云**：域名 → 解析 → 添加记录，主机记录填 `@`（根域名）或 `www`，记录类型选 A / CNAME
+- **Cloudflare**：先选 **DNS only（灰云）**，证书签发稳定后再考虑开代理；开了代理也别开 "Always Use HTTPS" 之外的强制跳转
+- **Namecheap / Porkbun**：Advanced DNS → Add new record
+
+### 3. GitHub 上确认
+
+1. https://github.com/Agoying/Agoying.github.io/settings/pages
+2. **Custom domain** 填域名 → Save，等到显示 *DNS check successful*
+3. 证书签发后（几分钟到几小时）勾上 **Enforce HTTPS**
+4. 之后 `https://agoying.github.io` 会自动 301 跳到新域名
+
+### 4. 验证
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/set-domain.ps1 -Domain 你的域名 -Check
+```
+
+看 A 记录是不是 `185.199.1xx.153`，以及 http/https 是否都 200。
+
+> 踩坑提醒：`CNAME` 文件只能有一行域名、不能有 BOM；脚本已经按这个写。换域名时先改 `CNAME` 再改 DNS，避免中间出现证书不匹配。
 
 ---
 
