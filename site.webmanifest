@@ -1,12 +1,12 @@
 {
-  "name": "Agoying · 笔记与文件",
-  "short_name": "Agoying",
-  "description": "学习笔记与常用文件，不用登录，打开就能用。",
+  "name": "Ago影的一亩三分地",
+  "short_name": "一亩三分地",
+  "description": "C++ 算法笔记、Android 小工具与 root 折腾、Windows 小工具。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#070a12",
-  "theme_color": "#070a12",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
   "icons": [
     {
       "src": "/assets/img/favicon.svg",

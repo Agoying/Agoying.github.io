@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Ago影的一亩三分地</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="page-note">
+<div class="grain" aria-hidden="true"></div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark"><img src="/assets/img/avatar.svg" alt="" width="30" height="30"></span>
+      <span class="brand__text">Ago影<em>的一亩三分地</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="主导航">
+      <a href="/#home">首页</a>
+      <a href="/#cpp" class="is-current">C++ 笔记</a>
+      <a href="/#android">Android</a>
+      <a href="/#windows">Windows</a>
+      <a href="/#files">资料</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="note-page">
+  <div class="wrap note-page__grid">
+    <aside class="note-toc" aria-label="目录">
+      <p class="note-toc__title">本页目录</p>
+      {{TOC}}
+      <a class="note-toc__back" href="/#cpp">← 回到 C++ 笔记</a>
+    </aside>
+    <article class="prose">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/#cpp">C++ 笔记</a><span>/</span><b>{{TITLE}}</b></p>
+      {{BODY}}
+      <div class="prose__foot">
+        <a class="btn btn--ghost" href="/#cpp">← 返回笔记列表</a>
+        <a class="btn btn--ghost" href="{{RAW}}">下载 Markdown 原文</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Ago影 · 一亩三分地</p>
+    <p class="footer__meta"><a href="https://github.com/Agoying/Agoying.github.io" target="_blank" rel="noopener">源码</a><span class="dot">·</span><a href="https://github.com/Agoying" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

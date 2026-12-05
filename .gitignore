@@ -5,3 +5,5 @@ desktop.ini
 *.swp
 .idea/
 .vscode/
+# build deps (only needed locally for tools/build-notes.mjs)
+tools/node_modules/

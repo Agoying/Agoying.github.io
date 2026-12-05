@@ -1,0 +1,169 @@
+/**
+ * 把 notes/**\/*.md 编译成静态 HTML（数学公式在构建期用 KaTeX 渲染，页面零 JS 依赖）。
+ *
+ *   node tools/build-notes.mjs
+ *
+ * 依赖只装在 tools/node_modules（不进仓库，见 .gitignore）。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { marked } from './node_modules/marked/lib/marked.esm.js';
+import katex from './node_modules/katex/dist/katex.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(here, '..');
+const NOTES = path.join(ROOT, 'notes');
+const TEMPLATE = fs.readFileSync(path.join(here, 'template-note.html'), 'utf8');
+
+const KATEX_OPTS = { throwOnError: false, strict: false, displayMode: false, output: 'html' };
+
+/** 修一些手写 LaTeX 的小毛病，避免渲染出红字 */
+function fixTex(tex) {
+  return tex
+    .replace(/\\N(?![a-zA-Z])/g, '\\mathbb{N}')
+    .replace(/\\Z(?![a-zA-Z])/g, '\\mathbb{Z}')
+    .replace(/\\R(?![a-zA-Z])/g, '\\mathbb{R}')
+    .replace(/\\\\\s*$/gm, '\\\\');
+}
+
+/**
+ * 源笔记里 cases/aligned 的行尾常写成单个反斜杠（\），KaTeX 会当成控制空格，
+ * 于是整个 cases 挤成一行。这里把「行尾奇数个反斜杠」补成偶数个，真正的换行才是 \\\\。
+ */
+function fixRowBreaks(tex) {
+  return tex
+    .split('\n')
+    .map((line) => {
+      const m = line.match(/(\\+)\s*$/);
+      if (!m) return line;
+      return m[1].length % 2 === 1 ? line.trimEnd() + '\\' : line;
+    })
+    .join('\n');
+}
+
+/**
+ * 把 $...$ / $$...$$ / \(...\) / \[...\] 抽成占位符，
+ * 交给 marked 处理完结构后，再塞回 KaTeX 渲染好的 HTML。
+ */
+function extractMath(src) {
+  const store = [];
+  const put = (tex, display) => {
+    const html = katex.renderToString(fixRowBreaks(fixTex(tex)), { ...KATEX_OPTS, displayMode: display });
+    store.push(html);
+    return `%%MATH${store.length - 1}%%`;
+  };
+
+  let out = src;
+
+  // 代码块先保护起来，里面的 $ 不是公式
+  const codeBlocks = [];
+  out = out.replace(/^```.*?^```/gms, (m) => {
+    codeBlocks.push(m);
+    return `%%CODE${codeBlocks.length - 1}%%`;
+  });
+  out = out.replace(/`[^`\n]+`/g, (m) => {
+    codeBlocks.push(m);
+    return `%%CODE${codeBlocks.length - 1}%%`;
+  });
+
+  out = out.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => put(tex.trim(), true));
+  out = out.replace(/\\\[([\s\S]+?)\\\]/g, (_, tex) => put(tex.trim(), true));
+  out = out.replace(/\\\(([\s\S]+?)\\\)/g, (_, tex) => put(tex.trim(), false));
+  out = out.replace(/(^|[^\\$])\$([^\n$]+?)\$/g, (m, pre, tex) => pre + put(tex.trim(), false));
+
+  return {
+    text: out.replace(/%%CODE(\d+)%%/g, (_, i) => codeBlocks[Number(i)]),
+    restore(html) {
+      return html.replace(/%%MATH(\d+)%%/g, (_, i) => store[Number(i)]);
+    },
+  };
+}
+
+/**
+ * 笔记里指向同级 .cpp 的链接（作者本地文件，没随笔记发布）改成不可点的引用，
+ * 免得线上点出 404。
+ */
+function softenLocalCodeLinks(html) {
+  return html.replace(
+    /<a href="\.\/([^"]+\.(?:cpp|cc|cxx|h|hpp))"[^>]*>([\s\S]*?)<\/a>/g,
+    (_, file, text) => `<span class="xref" title="原文里的 ${file} 没有随笔记发布">${text}</span>`
+  );
+}
+
+/** 给 h2/h3 加锚点 id，并生成侧边目录 */
+function withToc(html) {
+  const items = [];
+  const seen = new Map();
+  const body = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (m, level, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    let id = text
+      .toLowerCase()
+      .replace(/[^\w\u4e00-\u9fa5]+/g, '-')
+      .replace(/^-+|-+$/g, '') || `sec-${items.length + 1}`;
+    const n = (seen.get(id) || 0) + 1;
+    seen.set(id, n);
+    if (n > 1) id = `${id}-${n}`;
+    items.push({ level: Number(level), id, text });
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
+
+  const toc = items
+    .map((i) => `<a class="note-toc__item lv${i.level}" href="#${i.id}">${i.text}</a>`)
+    .join('\n      ');
+
+  return { body, toc: toc || '<p class="note-toc__empty">（这篇没有小节）</p>' };
+}
+
+function collect(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...collect(full));
+    else if (entry.name.endsWith('.md') && entry.name !== 'README.md') out.push(full);
+  }
+  return out;
+}
+
+function render(file) {
+  const raw = fs.readFileSync(file, 'utf8');
+  const { text, restore } = extractMath(raw);
+
+  const titleMatch = text.match(/^#\s+(.+)$/m);
+  const title = (titleMatch ? titleMatch[1] : path.basename(file, '.md')).trim();
+  const cleaned = text.replace(/^#\s+.+$/m, '').replace(/^\[toc\]\s*$/gim, '');
+
+  marked.setOptions({ mangle: false, headerIds: false, gfm: true, breaks: false });
+  let html = marked.parse(cleaned);
+  html = restore(html);
+  const { body, toc } = withToc(softenLocalCodeLinks(html));
+
+  const relDir = path.relative(NOTES, path.dirname(file)).split(path.sep).join('/');
+  const base = path.basename(file, '.md');
+  const rawHref = `/notes/${relDir ? relDir + '/' : ''}${base}.md`;
+
+  const page = TEMPLATE
+    .replaceAll('{{TITLE}}', escapeHtml(title))
+    .replace('{{DESC}}', escapeHtml(title + ' — Ago影的 C++ 学习笔记'))
+    .replace('{{TOC}}', toc)
+    .replace('{{BODY}}', `<h1 class="prose__title">${escapeHtml(title)}</h1>\n${body}`)
+    .replaceAll('{{RAW}}', rawHref);
+
+  const outFile = file.replace(/\.md$/, '.html');
+  fs.writeFileSync(outFile, page, 'utf8');
+  return { outFile, title, headings: toc.split('class="note-toc__item').length - 1, bytes: page.length };
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+const files = collect(NOTES);
+if (!files.length) {
+  console.error('notes/ 下没有 .md 文件');
+  process.exit(1);
+}
+for (const f of files) {
+  const r = render(f);
+  console.log(`✓ ${path.relative(ROOT, r.outFile)}  (${r.headings} 个目录项, ${(r.bytes / 1024).toFixed(1)} KB)`);
+}
