@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · 页面走丢了 | Agoying</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .lost {
+      min-height: 100svh; display: grid; place-items: center;
+      text-align: center; padding: 2rem;
+    }
+    .lost__code {
+      font-family: var(--mono); font-size: clamp(5rem, 22vw, 11rem);
+      line-height: 1; font-weight: 800; letter-spacing: -.06em;
+      background: var(--grad); -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .lost h1 { font-size: clamp(1.3rem, 4vw, 1.9rem); margin-top: .5rem; letter-spacing: -.02em; }
+    .lost p { color: var(--muted); margin: 1rem auto 2rem; max-width: 26rem; }
+    .lost .hero__cta { justify-content: center; }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <div>
+      <div class="lost__code">404</div>
+      <h1>这个页面走丢了</h1>
+      <p>你要找的东西可能被移动、删除，或者从来没存在过。<br>This page took a wrong turn.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="/">
+          <span>回到首页</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="https://github.com/Agoying" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

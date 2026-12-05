@@ -1,0 +1,18 @@
+{
+  "name": "Agoying · 笔记与文件",
+  "short_name": "Agoying",
+  "description": "学习笔记与常用文件，不用登录，打开就能用。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
