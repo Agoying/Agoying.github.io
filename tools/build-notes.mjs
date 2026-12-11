@@ -84,11 +84,39 @@ function extractMath(src) {
  * 笔记里指向同级 .cpp 的链接（作者本地文件，没随笔记发布）改成不可点的引用，
  * 免得线上点出 404。
  */
-function softenLocalCodeLinks(html) {
-  return html.replace(
+const MD_ALIASES = { '中国剩余定理.md': 'crt.html' };
+
+/** 原文里指向本地文件、或者手写锚点的链接，线上要么 404 要么点不动，这里统一修一遍 */
+function fixLocalLinks(html, ids) {
+  let out = html;
+
+  // 1. 指向同级 .cpp/.h 的链接（作者本地文件，没随笔记发布）
+  out = out.replace(
     /<a href="\.\/([^"]+\.(?:cpp|cc|cxx|h|hpp))"[^>]*>([\s\S]*?)<\/a>/g,
     (_, file, text) => `<span class="xref" title="原文里的 ${file} 没有随笔记发布">${text}</span>`
   );
+
+  // 2. 指向同级 .md 的链接：已发布的换成页面，否则转成不可点引用
+  out = out.replace(/<a href="\.\/([^"]+\.md)"([^>]*)>([\s\S]*?)<\/a>/g, (m, file, attrs, text) => {
+    let name = file;
+    try { name = decodeURIComponent(file); } catch {}
+    const stem = name.replace(/\.md$/, '');
+    const target = MD_ALIASES[name] || (PUBLISHED.has(stem) ? `${stem}.html` : null);
+    return target
+      ? `<a href="./${target}"${attrs}>${text}</a>`
+      : `<span class="xref" title="原文里的 ${name} 没有随笔记发布">${text}</span>`;
+  });
+
+  // 3. 手写 #锚点 与生成 id 对不上时，按“id 以标题结尾”找回
+  out = out.replace(/<a href="#([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, frag, attrs, text) => {
+    let decoded = frag;
+    try { decoded = decodeURIComponent(frag); } catch {}
+    if (ids.has(decoded)) return m;
+    const hit = [...ids].find((id) => id.endsWith(decoded) || id.endsWith('-' + decoded));
+    return hit ? `<a href="#${hit}"${attrs}>${text}</a>` : m;
+  });
+
+  return out;
 }
 
 /** 给 h2/h3 加锚点 id，并生成侧边目录 */
@@ -125,6 +153,8 @@ function collect(dir) {
   return out;
 }
 
+const PUBLISHED = new Set(collect(NOTES).map((f) => path.basename(f, '.md')));
+
 function render(file) {
   const raw = fs.readFileSync(file, 'utf8');
   const { text, restore } = extractMath(raw);
@@ -136,7 +166,9 @@ function render(file) {
   marked.setOptions({ mangle: false, headerIds: false, gfm: true, breaks: false });
   let html = marked.parse(cleaned);
   html = restore(html);
-  const { body, toc } = withToc(softenLocalCodeLinks(html));
+  const { body, toc } = withToc(html);
+  const ids = new Set([...body.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
+  const fixedBody = fixLocalLinks(body, ids);
 
   const relDir = path.relative(NOTES, path.dirname(file)).split(path.sep).join('/');
   const base = path.basename(file, '.md');
@@ -146,7 +178,7 @@ function render(file) {
     .replaceAll('{{TITLE}}', escapeHtml(title))
     .replace('{{DESC}}', escapeHtml(title + ' — Ago影的 C++ 学习笔记'))
     .replace('{{TOC}}', toc)
-    .replace('{{BODY}}', `<h1 class="prose__title">${escapeHtml(title)}</h1>\n${body}`)
+    .replace('{{BODY}}', `<h1 class="prose__title">${escapeHtml(title)}</h1>\n${fixedBody}`)
     .replaceAll('{{RAW}}', rawHref);
 
   const outFile = file.replace(/\.md$/, '.html');
