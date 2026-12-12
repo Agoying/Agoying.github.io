@@ -157,16 +157,75 @@
     headings.forEach(function (h) { tocSpy.observe(h); });
   }
 
-  /* ---------- 小玩意：圣诞树 iframe 载入后撤掉海报 ---------- */
+  /* ---------- 小玩意：圣诞树 iframe ---------- */
+  // 注入到 iframe 内：整页禁选中（长按不再把文字刷蓝），画布隐藏系统指针并接管触摸手势
+  var TOY_STYLE = [
+    'html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;',
+    '-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}',
+    'canvas{cursor:none !important;touch-action:none}'
+  ].join('');
+
+  function patchToyFrame(frame) {
+    var doc;
+    try { doc = frame.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.head || doc.getElementById('toy-embed-style')) return;
+    var style = doc.createElement('style');
+    style.id = 'toy-embed-style';
+    style.textContent = TOY_STYLE;
+    doc.head.appendChild(style);
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll('.toy-stage'), function (stage) {
     var frame = stage.querySelector('iframe');
     if (!frame) return;
     if (window.matchMedia && window.matchMedia('(max-width: 780px)').matches) return;
-    var reveal = function () { stage.classList.add('is-ready'); };
-    if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentWindow.location.href !== 'about:blank') {
-      reveal();
+
+    var src = frame.getAttribute('data-src');
+    var started = false;
+    var start = function () {
+      if (started || !src) return;
+      started = true;
+      frame.src = src;
+    };
+
+    var finished = false;
+    var settle = function () {
+      if (finished) return;
+      finished = true;
+      patchToyFrame(frame);
+      stage.classList.add('is-ready');
+    };
+
+    frame.addEventListener('load', settle);
+
+    // 内联了 1.4MB 脚本的树页会先画出 canvas，但 load 可能被外部字体拖住，
+    // 所以额外轮询一次 canvas 是否就绪。
+    var tries = 0;
+    var poll = setInterval(function () {
+      tries += 1;
+      var doc = null;
+      try { doc = frame.contentDocument; } catch (e) { doc = null; }
+      if (doc && doc.querySelector('canvas')) {
+        settle();
+        clearInterval(poll);
+        return;
+      }
+      if (tries > 150) clearInterval(poll); // 60s 后放弃
+    }, 400);
+
+    if (!('IntersectionObserver' in window)) {
+      start();
+      return;
     }
-    frame.addEventListener('load', reveal);
+    // 板块滚进视口再加载，避免首页一打开就吃掉 1.4MB
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        start();
+        io.disconnect();
+      });
+    }, { rootMargin: '200px 0px' });
+    io.observe(stage);
   });
 
   /* ---------- 年份 ---------- */

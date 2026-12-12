@@ -998,6 +998,9 @@ html[data-theme="light"] .plot__seed {
   flex: 0 0 auto;
   height: clamp(320px, 40vh, 430px);
   background: #05060c;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .toy-stage__frame iframe {
@@ -1013,6 +1016,7 @@ html[data-theme="light"] .plot__seed {
   position: absolute;
   inset: 0;
   opacity: 1;
+  pointer-events: none; /* 桌面端只做占位，点击直接落到下面的 iframe */
   transition: opacity 0.5s var(--ease);
 }
 
@@ -1027,8 +1031,7 @@ html[data-theme="light"] .plot__seed {
   object-fit: cover;
 }
 
-.toy-stage__poster span {
-  transition: opacity 0.3s var(--ease);
+.toy-stage__poster .toy-stage__hint {
   position: absolute;
   left: 50%;
   bottom: 12%;
@@ -1041,6 +1044,14 @@ html[data-theme="light"] .plot__seed {
   font-size: 0.78rem;
   white-space: nowrap;
   backdrop-filter: blur(6px);
+}
+
+.toy-stage__hint--open { display: none; }
+
+@media (max-width: 780px) {
+  .toy-stage__poster { pointer-events: auto; }
+  .toy-stage__hint--wait { display: none; }
+  .toy-stage__hint--open { display: block; }
 }
 
 .toy-notes {
