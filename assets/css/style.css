@@ -1010,9 +1010,15 @@ html[data-theme="light"] .plot__seed {
 }
 
 .toy-stage__poster {
-  display: none;
   position: absolute;
   inset: 0;
+  opacity: 1;
+  transition: opacity 0.5s var(--ease);
+}
+
+.toy-stage.is-ready .toy-stage__poster {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .toy-stage__poster img {
@@ -1022,6 +1028,7 @@ html[data-theme="light"] .plot__seed {
 }
 
 .toy-stage__poster span {
+  transition: opacity 0.3s var(--ease);
   position: absolute;
   left: 50%;
   bottom: 12%;
@@ -1090,7 +1097,6 @@ html[data-theme="light"] .plot__seed {
 @media (max-width: 780px) {
   .toy-stage__frame { height: 230px; }
   .toy-stage__frame iframe { display: none; }
-  .toy-stage__poster { display: block; }
 }
 
 /* ---------- 资料表 ---------- */

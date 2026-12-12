@@ -157,6 +157,18 @@
     headings.forEach(function (h) { tocSpy.observe(h); });
   }
 
+  /* ---------- 小玩意：圣诞树 iframe 载入后撤掉海报 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.toy-stage'), function (stage) {
+    var frame = stage.querySelector('iframe');
+    if (!frame) return;
+    if (window.matchMedia && window.matchMedia('(max-width: 780px)').matches) return;
+    var reveal = function () { stage.classList.add('is-ready'); };
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentWindow.location.href !== 'about:blank') {
+      reveal();
+    }
+    frame.addEventListener('load', reveal);
+  });
+
   /* ---------- 年份 ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
