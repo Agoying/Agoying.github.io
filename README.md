@@ -15,6 +15,7 @@
 | C++ 笔记 `#cpp` | 数论、中国剩余定理（CRT）两篇，点进去是独立笔记页 | `notes/cpp/*.md` → `notes/cpp/*.html` |
 | Android `#android` | 左：作者的小工具（DailyTodo、HyperReplay）；右：关于 root（Magisk 模块、刷机救砖、root 折腾） | `index.html` |
 | Windows `#windows` | 单文件小工具（DailyTodo.exe 已上线，另外两张卡是占位） | `index.html` |
+| 小玩意 `#toys` | 可交互的 three.js 圣诞树（内嵌 iframe，手机上退化为海报） | `toys/christmas-tree/` |
 | 资料 `#files` | 可下载的速查表与笔记原文 | `files/`、`notes/cpp/*.md` |
 | 关于 `#about` | 简介、标签、GitHub / Issue 入口 | `index.html` |
 
@@ -26,6 +27,11 @@ Agoying.github.io/
 │  ├─ shulun.md / shulun.html      数论
 │  └─ crt.md    / crt.html         中国剩余定理
 ├─ files/                     可直接下载的速查表
+├─ toys/
+│  └─ christmas-tree/         圣诞树（Vite 构建产物，直接放上来即可）
+│     ├─ index.html / assets/ 页面与打包后的 JS、CSS
+│     ├─ audio/               背景音乐
+│     └─ poster.jpg           手机端与未加载时的海报
 ├─ tools/
 │  ├─ build-notes.mjs         Markdown → 笔记页（含 KaTeX 公式）
 │  ├─ template-note.html      笔记页模板
@@ -45,6 +51,13 @@ python -m http.server 8080     # 或 npx serve .
 ```
 
 打开 http://localhost:8080 。笔记入口在首页 `#cpp` 区块，也可以直接开 `notes/cpp/shulun.html`。
+
+## 加一个小玩意
+
+1. 把能独立运行的网页（构建产物也行）整个放进 `toys/<名字>/`，确保根目录有 `index.html`；
+2. 在 `index.html` 的 `#toys` 板块里复制一张 `.toy-stage`，把 `iframe` 的 `src`、`.toy-stage__open` 的 `href`、海报 `img` 的 `src` 换成新路径；
+3. 截一张 1600×900 的海报存成 `poster.jpg`（≤780px 宽时显示它，避免手机上跑 WebGL）；
+4. 导航里加一条 `#toys` 链接就够了，其余样式复用。
 
 ## 三、写一篇新笔记
 
