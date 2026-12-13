@@ -10,20 +10,20 @@ $$a \equiv b \pmod{p} \iff p \mid (a-b)$$
 $$
 a \bmod p = b \bmod p
 $$
-- C++中`%`符号意思是取余，不等于数学中的 $mod$，C++需写成```(a%p+p)%p```来实现
+- C++中`%`符号意思是取余，不等于数学中的 $mod$，C++ 需写成 `(a % p + p) % p` 来实现
 
 ## 1.2质数、合数与筛法
 ### 1.2.1互质
 #### 定义：如果两个整数的最大公约数为 1，就称这两个数互质。
 - 数学描述：$\gcd(a,b) = 1 \Leftrightarrow a,b互质$
-结论：两个数是质数$\Rightarrow$他们互质（充分不必要）
+结论：两个**不同的**质数一定互质；但反过来不成立（充分不必要）
 
 ### 1.2.2质数
-除了$1$和自身没有其他因数的数
+大于 $1$ 且只有 $1$ 和自身两个正因数的整数
 注：$2$是唯一的偶质数
 
 ### 1.2.3合数
-\(\forall x \in\N且x\ge2，x为合数\)
+大于 $1$ 且不是质数的整数；$1$ 既不是质数也不是合数
 
 ### 1.2.4质数判断
 \(若n = a \times b，假设 a > \sqrt{n} 且 b > \sqrt{n}，则ab > n矛盾，故至少有一个因数不超过\sqrt{n}\)
@@ -35,11 +35,10 @@ $$
 单次判断需要 $O(\sqrt{n})$ 次试除。对于较小范围足够；若要判断大量数字时应考虑筛法
 #### 关键代码
 ```c++
-bool prime(int n){
-    for(int i=2;i<sqrt(n);i++){
-        if(n%i==0){
-            return false;
-        }
+bool prime(long long n){
+    if (n < 2) return false;
+    for (long long i = 2; i * i <= n; i++) {
+        if (n % i == 0) return false;
     }
     return true;
 }
@@ -158,15 +157,15 @@ int main() {
 - 定义：$\varphi{(n)}$表示在 $[1,n]$中与n互质的数的个数
 - 找到所有质因数，$\varphi{(n)} = n\cdot(1-\frac{1}{a_{1}}) \cdot (1-\frac{1}{a_{2}}) \cdot ... \cdot (1-\frac{1}{a_{n}})$
 其中，对 $n$来说，$n$ 的所有质因数组成的数为数组 $a$ 
-- 特别的，若对于 $\varphi{(n)}$ 中$n$为质数，则 $\varphi{(n)} = \varphi{(n-1)}$
+- 特别的，若 $n$ 为质数，则 $\varphi{(n)} = n-1$
 > 重要性质：**积性函数**
 如果 \(\gcd(a,b)=1\)，即a与b互质，则 \(\boldsymbol{\varphi(ab)=\varphi(a)\cdot\varphi(b)}\)
 ### 1.3.2欧拉定理
 若 $n$为正整数，且 $gcd(a,n) = 1$，则
 $$
-\boldsymbol{a^{\varphi(p)} \equiv 1 \pmod p}
+\boldsymbol{a^{\varphi(n)} \equiv 1 \pmod n}
 $$
-常见用途：把很大的数按
+常见用途：把很大的指数按 $\varphi(n)$ 的周期缩小，或把 $a$ 的高次幂化成 1。
 
 #### 公式思想
 
@@ -227,7 +226,7 @@ p 为质数，a 在模 p 下的乘法逆元：
 
 ### 1.3.5裴蜀定理
 **定义：**
-\(对\forall a,b\in\N，\exists a或b\neq0，则\exists x,y\in\N，使ax+by=gcd(a,b)\)
+对任意整数 $a,b$（不同时为零），都存在整数 $x,y$，使 $ax+by=\gcd(a,b)$
 推论：
 \(ax+by = c\) 有整数解 \(\iff gcd(a,b) \mid c\)（gcd(a,b) 整除 c）。
 > 理解：

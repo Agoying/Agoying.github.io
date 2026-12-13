@@ -27,11 +27,7 @@
       <span class="brand__text">Ago影<em>的一亩三分地</em></span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="主导航">
-      <a href="/#home">首页</a>
-      <a href="/#cpp" class="is-current">C++ 笔记</a>
-      <a href="/#android">Android</a>
-      <a href="/#windows">Windows</a>
-      <a href="/#files">资料</a>
+      {{NAV}}
     </nav>
     <div class="nav__actions">
       <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
@@ -50,15 +46,15 @@
     <aside class="note-toc" aria-label="目录">
       <p class="note-toc__title">本页目录</p>
       {{TOC}}
-      <a class="note-toc__back" href="/#cpp">← 回到 C++ 笔记</a>
+      <a class="note-toc__back" href="{{SECTION_HREF}}">← 回到{{SECTION_BACK}}</a>
     </aside>
     <article class="prose">
-      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/#cpp">C++ 笔记</a><span>/</span><b>{{TITLE}}</b></p>
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="{{SECTION_HREF}}">{{SECTION_LABEL}}</a><span>/</span><b>{{TITLE}}</b></p>
       <div class="note-panel">
         {{BODY}}
       </div>
       <div class="prose__foot">
-        <a class="btn btn--ghost" href="/#cpp">← 返回笔记列表</a>
+        <a class="btn btn--ghost" href="{{SECTION_HREF}}">← 返回{{SECTION_LABEL}}列表</a>
         <a class="btn btn--ghost" href="{{RAW}}">下载 Markdown 原文</a>
       </div>
     </article>

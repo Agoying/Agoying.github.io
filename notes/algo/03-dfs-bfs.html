@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三课：DFS、BFS 与树 · Ago影的一亩三分地</title>
+<meta name="description" content="第三课：DFS、BFS 与树 — Ago影的算法课">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="page-note">
+<div class="grain" aria-hidden="true"></div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark"><img src="/assets/img/avatar.svg" alt="" width="30" height="30"></span>
+      <span class="brand__text">Ago影<em>的一亩三分地</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="主导航">
+      <a href="/#home">首页</a>
+      <a href="/#cpp">C++ 笔记</a>
+      <a href="/#algo" class="is-current">算法课</a>
+      <a href="/#android">Android</a>
+      <a href="/#windows">Windows</a>
+      <a href="/#files">资料</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="note-page">
+  <div class="wrap note-page__grid">
+    <aside class="note-toc" aria-label="目录">
+      <p class="note-toc__title">本页目录</p>
+      <a class="note-toc__item lv2" href="#一-dfs-深度优先搜索">一、DFS 深度优先搜索</a>
+      <a class="note-toc__item lv3" href="#核心思想">核心思想</a>
+      <a class="note-toc__item lv3" href="#基本模板">基本模板</a>
+      <a class="note-toc__item lv3" href="#网格-dfs-模板">网格 DFS 模板</a>
+      <a class="note-toc__item lv3" href="#注意事项">注意事项</a>
+      <a class="note-toc__item lv2" href="#二-bfs-广度优先搜索">二、BFS 广度优先搜索</a>
+      <a class="note-toc__item lv3" href="#核心思想-2">核心思想</a>
+      <a class="note-toc__item lv3" href="#基本模板-2">基本模板</a>
+      <a class="note-toc__item lv3" href="#注意事项-2">注意事项</a>
+      <a class="note-toc__item lv2" href="#三-线性-dp-基础">三、线性 DP 基础</a>
+      <a class="note-toc__item lv3" href="#核心思想-3">核心思想</a>
+      <a class="note-toc__item lv3" href="#解题步骤">解题步骤</a>
+      <a class="note-toc__item lv3" href="#一维模板">一维模板</a>
+      <a class="note-toc__item lv3" href="#注意事项-3">注意事项</a>
+      <a class="note-toc__item lv2" href="#四-课堂笔记-树的遍历">四、课堂笔记：树的遍历</a>
+      <a class="note-toc__item lv3" href="#树形结构示意">树形结构示意</a>
+      <a class="note-toc__item lv3" href="#基础定义">基础定义</a>
+      <a class="note-toc__item lv3" href="#引用传参">引用传参</a>
+      <a class="note-toc__item lv3" href="#数组版遍历-左孩子右孩子">数组版遍历（左孩子右孩子）</a>
+      <a class="note-toc__item lv3" href="#结构体指针版">结构体指针版</a>
+      <a class="note-toc__item lv3" href="#访问语法">访问语法</a>
+      <a class="note-toc__item lv2" href="#五-课堂笔记-网格-dfs-两题">五、课堂笔记：网格 DFS 两题</a>
+      <a class="note-toc__item lv3" href="#岛屿数量">岛屿数量</a>
+      <a class="note-toc__item lv3" href="#岛屿最大面积">岛屿最大面积</a>
+      <a class="note-toc__item lv2" href="#六-课堂笔记-bfs-求面积">六、课堂笔记：BFS 求面积</a>
+      <a class="note-toc__item lv2" href="#七-课堂笔记-queue-与-pair">七、课堂笔记：queue 与 pair</a>
+      <a class="note-toc__item lv2" href="#八-课堂笔记-线性-dp-两例">八、课堂笔记：线性 DP 两例</a>
+      <a class="note-toc__item lv3" href="#矩阵走法">矩阵走法</a>
+      <a class="note-toc__item lv3" href="#niconiconi-字符串-dp">niconiconi 字符串 DP</a>
+      <a class="note-toc__back" href="/#algo">← 回到算法课</a>
+    </aside>
+    <article class="prose">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/#algo">算法课</a><span>/</span><b>第三课：DFS、BFS 与树</b></p>
+      <div class="note-panel">
+        <h1 class="prose__title">第三课：DFS、BFS 与树</h1>
+<h2 id="一-dfs-深度优先搜索">一、DFS 深度优先搜索</h2>
+<h3 id="核心思想">核心思想</h3>
+<p>沿着一条路径一直往下走，走不通再回溯到上一个位置，换一条分支继续。</p>
+<p>常用实现：递归、栈。</p>
+<p>适合的问题：连通块、网格搜索、树的遍历、回溯、排列组合、路径搜索。</p>
+<h3 id="基本模板">基本模板</h3>
+<pre><code class="language-cpp">void dfs(状态) {
+    if (终止条件) {
+        处理结果;
+        return;
+    }
+
+    for (所有可能分支) {
+        if (合法且未访问) {
+            标记;
+            dfs(新状态);
+            取消标记;   // 回溯类问题才需要
+        }
+    }
+}
+</code></pre>
+<h3 id="网格-dfs-模板">网格 DFS 模板</h3>
+<pre><code class="language-cpp">int dx[4] = {-1, 0, 1, 0};
+int dy[4] = {0, 1, 0, -1};
+
+void dfs(vector&lt;vector&lt;char&gt;&gt;&amp; grid, int x, int y) {
+    if (x &lt; 0 || x &gt;= n || y &lt; 0 || y &gt;= m || grid[x][y] == &#39;0&#39;) return;
+
+    grid[x][y] = &#39;0&#39;;          // 原地标记成已访问
+
+    for (int i = 0; i &lt; 4; i++) {
+        dfs(grid, x + dx[i], y + dy[i]);
+    }
+}
+</code></pre>
+<h3 id="注意事项">注意事项</h3>
+<ul>
+<li>访问后要立刻标记，否则会重复访问甚至死循环</li>
+<li>回溯类问题记得恢复现场</li>
+<li>递归太深会栈溢出</li>
+<li>网格题常用「修改原数组」代替 <code>visited</code> 数组</li>
+</ul>
+<h2 id="二-bfs-广度优先搜索">二、BFS 广度优先搜索</h2>
+<h3 id="核心思想-2">核心思想</h3>
+<p>一层一层向外扩散，先到近的，再到远的。</p>
+<p>常用实现：队列 <code>queue</code>。</p>
+<p>适合的问题：无权图最短路、层序遍历、连通块、网格扩散、多源最短路。</p>
+<h3 id="基本模板-2">基本模板</h3>
+<pre><code class="language-cpp">queue&lt;状态&gt; q;
+q.push(起点);
+标记起点;
+
+while (!q.empty()) {
+    状态 cur = q.front();
+    q.pop();
+
+    if (到达终点) 处理结果;
+
+    for (所有相邻状态) {
+        if (合法且未访问) {
+            标记;
+            q.push(新状态);
+        }
+    }
+}
+</code></pre>
+<h3 id="注意事项-2">注意事项</h3>
+<ul>
+<li>边权相同时，BFS 第一次到达某点就是最短步数</li>
+<li><strong>入队时就标记</strong>，不要等出队再标记，否则会重复入队</li>
+<li>需要步数时可以在队列里存 <code>{x, y, step}</code>，也可以按层处理</li>
+<li>BFS 的空间占用通常比 DFS 大</li>
+</ul>
+<h2 id="三-线性-dp-基础">三、线性 DP 基础</h2>
+<h3 id="核心思想-3">核心思想</h3>
+<p>把问题拆成有顺序的子问题，用数组存子问题答案，当前状态由前面若干个状态转移来。</p>
+<p>常见含义：<code>dp[i]</code> 表示「前 <code>i</code> 个元素 / 走到第 <code>i</code> 个位置 / 以第 <code>i</code> 个位置结尾」的最优值或方案数。</p>
+<h3 id="解题步骤">解题步骤</h3>
+<ol>
+<li>定义状态：<code>dp[i]</code> 表示什么</li>
+<li>找转移：<code>dp[i]</code> 从哪些 <code>dp[j]</code> 来</li>
+<li>初始化：最小子问题的答案</li>
+<li>确定遍历顺序：保证用到的状态已经算过</li>
+<li>输出答案：通常是 <code>dp[n]</code> 或所有 <code>dp[i]</code> 的最值</li>
+</ol>
+<h3 id="一维模板">一维模板</h3>
+<pre><code class="language-cpp">vector&lt;int&gt; dp(n + 1, 0);
+dp[0] = ...;
+
+for (int i = 1; i &lt;= n; i++) {
+    dp[i] = ...;   // 由 dp[i-1]、dp[i-2] 等转移
+}
+
+cout &lt;&lt; dp[n] &lt;&lt; endl;
+</code></pre>
+<h3 id="注意事项-3">注意事项</h3>
+<ul>
+<li>状态定义不清楚，转移方程一定写错</li>
+<li>初始化要覆盖边界和「不可达」</li>
+<li>遍历顺序必须保证依赖的状态已经算完</li>
+<li>数据范围大时用 <code>long long</code></li>
+<li>可以用滚动数组省空间，但别覆盖后面还要用的状态</li>
+</ul>
+<h2 id="四-课堂笔记-树的遍历">四、课堂笔记：树的遍历</h2>
+<h3 id="树形结构示意">树形结构示意</h3>
+<pre><code class="language-text">                  11
+         21                 31
+   12         22                 32      41
+ 1   2     3     4           5   6     7   8
+</code></pre>
+<h3 id="基础定义">基础定义</h3>
+<pre><code class="language-cpp">const int N = 100000;
+vector&lt;vector&lt;long long&gt;&gt; visited(N);   // 建图时用来存邻接表
+
+struct TreeNode {
+    int value;
+    int root;
+    vector&lt;TreeNode*&gt; children;
+};
+</code></pre>
+<h3 id="引用传参">引用传参</h3>
+<pre><code class="language-cpp">int x = 5;
+
+int solve(int&amp; x) {
+    ++x;
+    return 0;
+}
+
+// 调用 solve(x) 之后，x == 6
+</code></pre>
+<h3 id="数组版遍历-左孩子右孩子">数组版遍历（左孩子右孩子）</h3>
+<pre><code class="language-cpp">int lc[N], rc[N], val[N];
+int number, root;
+
+void dfs_pre(int u) {          // 先序：根 → 左 → 右
+    if (!u) return;
+    cout &lt;&lt; val[u] &lt;&lt; &#39; &#39;;
+    dfs_pre(lc[u]);
+    dfs_pre(rc[u]);
+}
+
+void dfs_mid(int u) {          // 中序：左 → 根 → 右
+    if (!u) return;
+    dfs_mid(lc[u]);
+    cout &lt;&lt; val[u] &lt;&lt; &#39; &#39;;
+    dfs_mid(rc[u]);
+}
+
+void dfs_post(int u) {         // 后序：左 → 右 → 根
+    if (!u) return;
+    dfs_post(lc[u]);
+    dfs_post(rc[u]);
+    cout &lt;&lt; val[u] &lt;&lt; &#39; &#39;;
+}
+</code></pre>
+<h3 id="结构体指针版">结构体指针版</h3>
+<pre><code class="language-cpp">struct TreeNode {
+    int value = 20;
+    TreeNode* leftchild = nullptr;
+    TreeNode* rightchild = nullptr;
+    bool visited = false;
+};
+
+TreeNode* root = new TreeNode{20, nullptr, nullptr, false};
+root-&gt;leftchild = new TreeNode{10, nullptr, nullptr, false};
+root-&gt;rightchild = new TreeNode{30, nullptr, nullptr, false};
+
+// root-&gt;leftchild-&gt;value  == 10
+// root-&gt;rightchild-&gt;value == 30
+</code></pre>
+<h3 id="访问语法">访问语法</h3>
+<ul>
+<li><code>.</code> 用于对象：<code>a[1].name</code></li>
+<li><code>-&gt;</code> 用于指针：<code>root-&gt;value</code></li>
+</ul>
+<h2 id="五-课堂笔记-网格-dfs-两题">五、课堂笔记：网格 DFS 两题</h2>
+<h3 id="岛屿数量">岛屿数量</h3>
+<pre><code class="language-cpp">int n, m;
+int dx[4] = {-1, 0, 1, 0};
+int dy[4] = {0, 1, 0, -1};
+
+void dfs(vector&lt;vector&lt;char&gt;&gt;&amp; grid, int x, int y) {
+    if (x &lt; 0 || x &gt;= n || y &lt; 0 || y &gt;= m || grid[x][y] == &#39;0&#39;) return;
+
+    grid[x][y] = &#39;0&#39;;
+
+    for (int i = 0; i &lt; 4; i++) {
+        dfs(grid, x + dx[i], y + dy[i]);
+    }
+}
+
+int numIslands(vector&lt;vector&lt;char&gt;&gt;&amp; grid) {
+    if (grid.empty()) return 0;
+    n = grid.size();
+    m = grid[0].size();
+
+    int result = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            if (grid[i][j] == &#39;1&#39;) {
+                result++;
+                dfs(grid, i, j);
+            }
+        }
+    }
+    return result;
+}
+</code></pre>
+<h3 id="岛屿最大面积">岛屿最大面积</h3>
+<pre><code class="language-cpp">void dfs(vector&lt;vector&lt;int&gt;&gt;&amp; grid, int x, int y, int&amp; tmp) {
+    if (x &lt; 0 || x &gt;= n || y &lt; 0 || y &gt;= m || grid[x][y] == 0) return;
+
+    tmp++;
+    grid[x][y] = 0;
+
+    for (int i = 0; i &lt; 4; i++) {
+        dfs(grid, x + dx[i], y + dy[i], tmp);
+    }
+}
+
+int maxAreaOfIsland(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+    if (grid.empty()) return 0;
+    n = grid.size();
+    m = grid[0].size();
+
+    int area = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            if (grid[i][j] == 1) {
+                int tmp = 0;
+                dfs(grid, i, j, tmp);
+                area = max(area, tmp);
+            }
+        }
+    }
+    return area;
+}
+</code></pre>
+<h2 id="六-课堂笔记-bfs-求面积">六、课堂笔记：BFS 求面积</h2>
+<pre><code class="language-cpp">int bfs(vector&lt;vector&lt;int&gt;&gt;&amp; grid, int x, int y) {
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+    q.push({x, y});
+    grid[x][y] = 0;
+
+    int area = 0;
+
+    while (!q.empty()) {
+        int cur_x = q.front().first;
+        int cur_y = q.front().second;
+        q.pop();
+
+        area++;
+
+        for (int i = 0; i &lt; 4; i++) {
+            int nx = cur_x + dx[i];
+            int ny = cur_y + dy[i];
+
+            if (nx &gt;= 0 &amp;&amp; nx &lt; n &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; m &amp;&amp; grid[nx][ny] == 1) {
+                grid[nx][ny] = 0;      // 入队时立即标记
+                q.push({nx, ny});
+            }
+        }
+    }
+
+    return area;
+}
+</code></pre>
+<h2 id="七-课堂笔记-queue-与-pair">七、课堂笔记：<code>queue</code> 与 <code>pair</code></h2>
+<pre><code class="language-text">pair 是最小的「组合容器」，里面装两个值。
+pair&lt;int, int&gt; 常用来表示一个坐标。
+
+queue 先进先出：
+push   压入队尾
+pop    弹出队头（不返回值）
+front  查看队头
+back   查看队尾
+empty  是否为空
+size   元素个数
+</code></pre>
+<pre><code class="language-cpp">queue&lt;int&gt; s;
+s.push(1);
+s.size();    // 1
+s.empty();   // false
+
+s.front();   // 查看队头
+s.pop();     // 弹出队头
+</code></pre>
+<h2 id="八-课堂笔记-线性-dp-两例">八、课堂笔记：线性 DP 两例</h2>
+<h3 id="矩阵走法">矩阵走法</h3>
+<p>题目：<code>n × m</code> 的矩阵，从左上角走到右下角，每次只能向下或向右走一格，求走法数。</p>
+<pre><code class="language-text">dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+</code></pre>
+<h3 id="niconiconi-字符串-dp">niconiconi 字符串 DP</h3>
+<p>三种模式串分别价值 <code>a</code>、<code>b</code>、<code>c</code>：</p>
+<pre><code class="language-text">A：4 个字符   nico
+B：6 个字符   niconi
+C：10 个字符  niconiconi
+</code></pre>
+<p>转移：</p>
+<pre><code class="language-text">dp[i] = max(dp[i], dp[i - 4]  + a)   // 若 s[i-4, i)  == &quot;nico&quot;
+dp[i] = max(dp[i], dp[i - 6]  + b)   // 若 s[i-6, i)  == &quot;niconi&quot;
+dp[i] = max(dp[i], dp[i - 10] + c)   // 若 s[i-10, i) == &quot;niconiconi&quot;
+</code></pre>
+<pre><code class="language-cpp">vector&lt;long long&gt; dp(s.size() + 1, 0);
+
+for (int i = 1; i &lt;= (int)s.size(); i++) {
+    if (i &gt;= 4  &amp;&amp; s.substr(i - 4,  4)  == &quot;nico&quot;)       dp[i] = max(dp[i], dp[i - 4]  + a);
+    if (i &gt;= 6  &amp;&amp; s.substr(i - 6,  6)  == &quot;niconi&quot;)     dp[i] = max(dp[i], dp[i - 6]  + b);
+    if (i &gt;= 10 &amp;&amp; s.substr(i - 10, 10) == &quot;niconiconi&quot;) dp[i] = max(dp[i], dp[i - 10] + c);
+}
+
+cout &lt;&lt; dp[s.size()] &lt;&lt; endl;
+</code></pre>
+<p>滚动数组版（只保留最近 11 个状态）：</p>
+<pre><code class="language-cpp">vector&lt;long long&gt; dp(11, 0);
+
+for (int i = 1; i &lt;= (int)s.size(); i++) {
+    long long now = dp[(i - 1) % 11];
+    if (i &gt;= 4  &amp;&amp; s.substr(i - 4,  4)  == &quot;nico&quot;)       now = max(now, dp[(i - 4)  % 11] + a);
+    if (i &gt;= 6  &amp;&amp; s.substr(i - 6,  6)  == &quot;niconi&quot;)     now = max(now, dp[(i - 6)  % 11] + b);
+    if (i &gt;= 10 &amp;&amp; s.substr(i - 10, 10) == &quot;niconiconi&quot;) now = max(now, dp[(i - 10) % 11] + c);
+    dp[i % 11] = now;
+}
+
+cout &lt;&lt; dp[s.size() % 11] &lt;&lt; endl;
+</code></pre>
+<details class="note-changes"><summary>本篇改动（发布前校对）</summary>
+<ol>
+<li>原文「bool 和数组：有内容为 true，空为 false」不成立——C++ 的数组没有真值判断。已删除该说法（数组退化成指针时非空即非 <code>nullptr</code>，和「有没有内容」无关）。</li>
+<li>niconiconi 一例原文写「A：4bit / B：6bit / C：10bit」，实际是 4/6/10 个<strong>字符</strong>，已改为字符数。</li>
+<li>课堂代码里 <code>struct Treenode { int value; int root; ... }</code> 的 <code>root</code> 字段没用到，保留但把结构体名统一为 <code>TreeNode</code>，与后文一致。</li>
+<li>网格 DFS 与 BFS 的代码补上了 <code>if (grid.empty()) return 0;</code> 的空输入保护（原文直接取 <code>grid[0].size()</code>）。</li>
+<li>BFS 求面积处补了一句注释「入队时立即标记」，与前面注意事项呼应。</li>
+</ol>
+
+</details>
+
+      </div>
+      <div class="prose__foot">
+        <a class="btn btn--ghost" href="/#algo">← 返回算法课列表</a>
+        <a class="btn btn--ghost" href="/notes/algo/03-dfs-bfs.md">下载 Markdown 原文</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Ago影 · 一亩三分地</p>
+    <p class="footer__meta"><a href="https://github.com/Agoying/Agoying.github.io" target="_blank" rel="noopener">源码</a><span class="dot">·</span><a href="https://github.com/Agoying" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -3,6 +3,8 @@
 自留地：**C++ 算法笔记 / Android 小工具与 root 折腾 / Windows 小工具 / 资料下载**。
 纯手写 HTML + CSS + JS，零运行时依赖，推到 GitHub Pages 就能看。
 
+笔记源文件都在 `notes/` 下（Markdown + KaTeX），跑 `node tools/build-notes.mjs` 生成页面。
+
 线上地址：**https://agoying.github.io**
 
 ---
@@ -13,6 +15,7 @@
 | --- | --- | --- |
 | 首屏 `#home` | 一句话介绍 + 三个入口 | `index.html` |
 | C++ 笔记 `#cpp` | 数论、中国剩余定理（CRT）两篇，点进去是独立笔记页 | `notes/cpp/*.md` → `notes/cpp/*.html` |
+| 算法课 `#algo` | 集训十二课的整理稿（复习 → 排序 → 搜索 → 位运算 → STL → 栈队列 → 单调栈 → 树 → 数论四讲），每篇末尾有「本篇改动」 | `notes/algo/*.md` → `notes/algo/*.html` |
 | Android `#android` | 左：作者的小工具（DailyTodo、HyperReplay）；右：关于 root（Magisk 模块、刷机救砖、root 折腾） | `index.html` |
 | Windows `#windows` | 单文件小工具（DailyTodo.exe 已上线，另外两张卡是占位） | `index.html` |
 | 小玩意 `#toys` | 可交互的 three.js 圣诞树（内嵌 iframe，手机上退化为海报） | `toys/christmas-tree/` |

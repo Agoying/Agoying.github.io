@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十课：数论（二）——筛法例题与同余 · Ago影的一亩三分地</title>
+<meta name="description" content="第十课：数论（二）——筛法例题与同余 — Ago影的算法课">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="page-note">
+<div class="grain" aria-hidden="true"></div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark"><img src="/assets/img/avatar.svg" alt="" width="30" height="30"></span>
+      <span class="brand__text">Ago影<em>的一亩三分地</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="主导航">
+      <a href="/#home">首页</a>
+      <a href="/#cpp">C++ 笔记</a>
+      <a href="/#algo" class="is-current">算法课</a>
+      <a href="/#android">Android</a>
+      <a href="/#windows">Windows</a>
+      <a href="/#files">资料</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="note-page">
+  <div class="wrap note-page__grid">
+    <aside class="note-toc" aria-label="目录">
+      <p class="note-toc__title">本页目录</p>
+      <a class="note-toc__item lv2" href="#一-复习-筛法模板">一、复习：筛法模板</a>
+      <a class="note-toc__item lv2" href="#二-例题-平方倍数">二、例题：平方倍数</a>
+      <a class="note-toc__item lv2" href="#三-例题-无尽星域-p17840">三、例题：无尽星域（P17840）</a>
+      <a class="note-toc__item lv2" href="#四-同余与取模">四、同余与取模</a>
+      <a class="note-toc__item lv2" href="#五-欧拉函数">五、欧拉函数</a>
+      <a class="note-toc__item lv2" href="#六-欧拉定理与费马小定理">六、欧拉定理与费马小定理</a>
+      <a class="note-toc__back" href="/#algo">← 回到算法课</a>
+    </aside>
+    <article class="prose">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/#algo">算法课</a><span>/</span><b>第十课：数论（二）——筛法例题与同余</b></p>
+      <div class="note-panel">
+        <h1 class="prose__title">第十课：数论（二）——筛法例题与同余</h1>
+<h2 id="一-复习-筛法模板">一、复习：筛法模板</h2>
+<p>埃氏筛与欧拉筛的完整写法见<a href="./09-number-theory-1.html">第九课</a>，这里只强调选择：</p>
+<ul>
+<li>埃氏筛：代码短、好写，合数会被重复标记，<code>O(n log log n)</code></li>
+<li>欧拉筛：每个合数只标一次，<code>O(n)</code>，还能顺带求最小质因子</li>
+</ul>
+<h2 id="二-例题-平方倍数">二、例题：平方倍数</h2>
+<p><strong>题意</strong>：给定 <code>n</code>，求最小的正整数 <code>m</code>，使得 <code>n × m</code> 是一个完全平方数。</p>
+<p><strong>思路</strong>：把 <code>n</code> 质因数分解</p>
+<pre><code class="language-text">n = p1^c1 · p2^c2 · ... · pk^ck
+</code></pre>
+<p>要让 <code>n × m</code> 是完全平方数，每个质因子的指数都必须是偶数。所以：</p>
+<ul>
+<li>指数 <code>ci</code> 是偶数：这个质因子不用补</li>
+<li>指数 <code>ci</code> 是奇数：<code>m</code> 里必须补一个 <code>pi</code></li>
+</ul>
+<p>于是 <code>m</code> = 所有「指数为奇数的质因子」之积。</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    long long n;
+    cin &gt;&gt; n;
+
+    long long m = 1;
+    for (long long i = 2; i * i &lt;= n; i++) {
+        if (n % i) continue;
+
+        int cnt = 0;
+        while (n % i == 0) { n /= i; cnt++; }
+
+        if (cnt &amp; 1) m *= i;      // 指数为奇数，补一个
+    }
+    if (n &gt; 1) m *= n;            // 剩下的大质因子，指数为 1
+
+    cout &lt;&lt; m &lt;&lt; &quot;\n&quot;;
+    return 0;
+}
+</code></pre>
+<h2 id="三-例题-无尽星域-p17840">三、例题：无尽星域（P17840）</h2>
+<p><strong>题意</strong>：区域编号为 <code>1, 2, 3, …</code>。两个不同区域 <code>i</code>、<code>j</code> 可以互相通行，当且仅当 <code>i × j</code> 是完全平方数。给定起点 <code>s</code> 与终点 <code>t</code>，求最少经过几个区域（起点不计）。</p>
+<p><strong>思路</strong>：定义 <code>f(x)</code> = 把 <code>x</code> 质因数分解后，<strong>指数为奇数的质因子</strong>之积。</p>
+<pre><code class="language-text">i × j 是完全平方数  ⟺  f(i) == f(j)
+</code></pre>
+<p>因为 <code>i × j</code> 的每个质因子指数都要是偶数，等价于 <code>i</code> 和 <code>j</code> 在每个质因子上的奇偶性相同。</p>
+<p>所以：</p>
+<ul>
+<li><code>s == t</code>：答案是 0</li>
+<li><code>f(s) == f(t)</code>：一步直达，答案是 1</li>
+<li>否则永远到不了，输出 <code>-1</code></li>
+</ul>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+long long f(long long x) {
+    long long res = 1;
+    for (long long i = 2; i * i &lt;= x; i++) {
+        if (x % i) continue;
+
+        int cnt = 0;
+        while (x % i == 0) { x /= i; cnt++; }
+
+        if (cnt &amp; 1) res *= i;
+    }
+    if (x &gt; 1) res *= x;
+    return res;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int T;
+    cin &gt;&gt; T;
+
+    while (T--) {
+        long long s, t;
+        cin &gt;&gt; s &gt;&gt; t;
+
+        if (s == t) cout &lt;&lt; 0 &lt;&lt; &quot;\n&quot;;
+        else if (f(s) == f(t)) cout &lt;&lt; 1 &lt;&lt; &quot;\n&quot;;
+        else cout &lt;&lt; -1 &lt;&lt; &quot;\n&quot;;
+    }
+    return 0;
+}
+</code></pre>
+<blockquote>
+<p>课堂例题只到「判断能否相通」，这里的结论与样例一致：<code>1 1 → 0</code>，<code>2 8 → 1</code>，<code>2 3 → -1</code>。</p>
+</blockquote>
+<h2 id="四-同余与取模">四、同余与取模</h2>
+<ul>
+<li>定义：<code>a ≡ b (mod p)</code> 当且仅当 <code>p | (a - b)</code>，也就是 <code>a - b</code> 能被 <code>p</code> 整除</li>
+<li>读法：<code>a</code> 同余于 <code>b</code>，模 <code>p</code></li>
+<li>等价说法：<code>a mod p == b mod p</code></li>
+</ul>
+<p>C++ 的 <code>%</code> 是<strong>取余</strong>，负数会得到负结果，与数学上的 <code>mod</code> 不同。要得到数学意义的非负余数：</p>
+<pre><code class="language-cpp">((a % p) + p) % p
+</code></pre>
+<h2 id="五-欧拉函数">五、欧拉函数</h2>
+<p><code>φ(n)</code> 表示 <code>1 ~ n</code> 中与 <code>n</code> 互质的数的个数。</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">φ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.966em;vertical-align:-1.516em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.809em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mrel mtight">∣</span><span class="mord mathnormal mtight">n</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∏</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.516em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">p</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></span></p>
+<p>这里的 <code>p</code> 取遍 <code>n</code> 的所有质因数。特例：<code>n</code> 是质数时 <code>φ(n) = n - 1</code>。</p>
+<p>积性：若 <code>gcd(a, b) = 1</code>，则 <code>φ(ab) = φ(a) · φ(b)</code>。</p>
+<pre><code class="language-cpp">long long phi(long long x) {
+    long long res = x;
+    for (long long i = 2; i * i &lt;= x; i++) {
+        if (x % i == 0) {
+            res = res / i * (i - 1);       // 先除后乘，防溢出
+            while (x % i == 0) x /= i;
+        }
+    }
+    if (x &gt; 1) res = res / x * (x - 1);
+    return res;
+}
+</code></pre>
+<h2 id="六-欧拉定理与费马小定理">六、欧拉定理与费马小定理</h2>
+<p><strong>欧拉定理</strong>：若 <code>gcd(a, n) = 1</code>，则</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.938em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">φ</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">n</span><span class="mclose mtight">)</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:1em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.3333em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span></p>
+<p>常见用途：把很大的指数按 <code>φ(n)</code> 的周期缩小。</p>
+<p><strong>费马小定理</strong>（<code>p</code> 为质数且 <code>gcd(a, p) = 1</code>）：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:1em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.3333em;"></span><span class="mord mathnormal">p</span><span class="mclose">)</span></span></span></span></span></p>
+<p>两边同乘 <code>a</code> 得到 <code>a^p ≡ a (mod p)</code>，这个形式不要求 <code>gcd(a, p) = 1</code>，只要 <code>p</code> 是质数。</p>
+<p><strong>求逆元</strong>：<code>p</code> 为质数时，<code>a</code> 的逆元是 <code>a^(p-2) mod p</code>，用快速幂算。</p>
+<p>完整推导与更多定理（威尔逊、裴蜀、exgcd）见<a href="/notes/cpp/shulun.html">C++ 笔记·数论</a>，中国剩余定理解题见<a href="/notes/cpp/crt.html">CRT 笔记</a>。</p>
+<details class="note-changes"><summary>本篇改动（发布前校对）</summary>
+<ol>
+<li>「平方倍数」原文思路从「已知任意一个数 m」开始，前后对象混乱（把 <code>m</code>、<code>n</code>、<code>k</code> 的指数写混）。已改写为「按质因子指数的奇偶性补因子」，并给出可直接跑的代码。</li>
+<li>「无尽星域」原文说「对于完全平方数 p，一定有 p = a1^cnt1 · …」并试图证明 <code>m = n</code>，方向不对。已改为标准结论：<code>i × j</code> 为完全平方 ⟺ <code>f(i) == f(j)</code>，并给出样例对应的三种答案（0 / 1 / -1）。</li>
+<li>「欧拉定理」原文写成 <code>a^{φ(p)} ≡ 1 (mod p)</code>，模数与指数都用了 <code>p</code>；正确形式是 <code>a^{φ(n)} ≡ 1 (mod n)</code>。这里的 <code>p</code> 已改为 <code>n</code>（同一条错误也出现在已发布的<a href="/notes/cpp/shulun.html">数论笔记</a>，一并修正）。</li>
+<li>欧拉函数「若 n 为质数，则 φ(n) = φ(n-1)」是错的，应为 <code>φ(n) = n - 1</code>。</li>
+<li>原文在这节末尾断句在「常见用途：把很大的数按」，已补完，并把费马小定理、逆元一并收进来。</li>
+<li>补了 C++ 取余与数学取模的差别及 <code>((a % p) + p) % p</code> 写法（原文在别处提过，这里给出可直接抄的式子）。</li>
+</ol>
+
+</details>
+
+      </div>
+      <div class="prose__foot">
+        <a class="btn btn--ghost" href="/#algo">← 返回算法课列表</a>
+        <a class="btn btn--ghost" href="/notes/algo/10-number-theory-2.md">下载 Markdown 原文</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Ago影 · 一亩三分地</p>
+    <p class="footer__meta"><a href="https://github.com/Agoying/Agoying.github.io" target="_blank" rel="noopener">源码</a><span class="dot">·</span><a href="https://github.com/Agoying" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

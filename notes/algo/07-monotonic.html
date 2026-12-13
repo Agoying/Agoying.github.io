@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第七课：单调栈、单调队列与优先队列 · Ago影的一亩三分地</title>
+<meta name="description" content="第七课：单调栈、单调队列与优先队列 — Ago影的算法课">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="page-note">
+<div class="grain" aria-hidden="true"></div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark"><img src="/assets/img/avatar.svg" alt="" width="30" height="30"></span>
+      <span class="brand__text">Ago影<em>的一亩三分地</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="主导航">
+      <a href="/#home">首页</a>
+      <a href="/#cpp">C++ 笔记</a>
+      <a href="/#algo" class="is-current">算法课</a>
+      <a href="/#android">Android</a>
+      <a href="/#windows">Windows</a>
+      <a href="/#files">资料</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="note-page">
+  <div class="wrap note-page__grid">
+    <aside class="note-toc" aria-label="目录">
+      <p class="note-toc__title">本页目录</p>
+      <a class="note-toc__item lv2" href="#一-复习-多源-bfs-血色先锋队">一、复习：多源 BFS（血色先锋队）</a>
+      <a class="note-toc__item lv2" href="#二-复习-最大栈-日志分析">二、复习：最大栈（日志分析）</a>
+      <a class="note-toc__item lv2" href="#三-单调栈">三、单调栈</a>
+      <a class="note-toc__item lv3" href="#模板题-p5788">模板题 P5788</a>
+      <a class="note-toc__item lv3" href="#同类-仰望奶牛">同类：仰望奶牛</a>
+      <a class="note-toc__item lv2" href="#四-单调队列">四、单调队列</a>
+      <a class="note-toc__item lv3" href="#模板题-p1886-滑动窗口">模板题 P1886 滑动窗口</a>
+      <a class="note-toc__item lv2" href="#五-优先队列">五、优先队列</a>
+      <a class="note-toc__item lv3" href="#合并果子-p1090">合并果子（P1090）</a>
+      <a class="note-toc__item lv2" href="#六-三种结构的区别">六、三种结构的区别</a>
+      <a class="note-toc__back" href="/#algo">← 回到算法课</a>
+    </aside>
+    <article class="prose">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/#algo">算法课</a><span>/</span><b>第七课：单调栈、单调队列与优先队列</b></p>
+      <div class="note-panel">
+        <h1 class="prose__title">第七课：单调栈、单调队列与优先队列</h1>
+<h2 id="一-复习-多源-bfs-血色先锋队">一、复习：多源 BFS（血色先锋队）</h2>
+<p><strong>题意</strong>：<code>n × m</code> 的矩阵里有 <code>a</code> 个感染源，每过一个小时向四邻扩散一格；给出 <code>b</code> 个领主的位置，按输入顺序输出他们被感染的时间（在感染源上则为 0）。</p>
+<p><strong>思路</strong>：把所有感染源当作第一层压进队列，跑一遍多源 BFS，<code>dist</code> 就是感染时间。</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int dx[4] = {0, 1, 0, -1};
+int dy[4] = {-1, 0, 1, 0};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n, m, a, b;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; a &gt;&gt; b;
+
+    vector&lt;vector&lt;int&gt;&gt; dist(n, vector&lt;int&gt;(m, -1));
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+
+    for (int i = 0; i &lt; a; i++) {
+        int x, y;
+        cin &gt;&gt; x &gt;&gt; y;
+        --x; --y;                 // 输入是 1-based，转成 0-based
+        dist[x][y] = 0;
+        q.push({x, y});
+    }
+
+    while (!q.empty()) {
+        auto [x, y] = q.front();
+        q.pop();
+
+        for (int i = 0; i &lt; 4; i++) {
+            int nx = x + dx[i], ny = y + dy[i];
+            if (nx &lt; 0 || nx &gt;= n || ny &lt; 0 || ny &gt;= m) continue;
+            if (dist[nx][ny] != -1) continue;
+
+            dist[nx][ny] = dist[x][y] + 1;
+            q.push({nx, ny});
+        }
+    }
+
+    while (b--) {
+        int x, y;
+        cin &gt;&gt; x &gt;&gt; y;
+        cout &lt;&lt; dist[x - 1][y - 1] &lt;&lt; &quot;\n&quot;;
+    }
+    return 0;
+}
+</code></pre>
+<h2 id="二-复习-最大栈-日志分析">二、复习：最大栈（日志分析）</h2>
+<p><strong>题意</strong>：三种操作——<code>0 x</code> 入栈 <code>x</code>，<code>1</code> 出栈，<code>2</code> 查询当前栈内最大值；栈空时查询输出 0。</p>
+<p><strong>思路</strong>：和「最小栈」对称，辅助栈维护前缀最大值，查询 <code>O(1)</code>。</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin &gt;&gt; n;
+
+    stack&lt;int&gt; st, mx;       // mx.top() 是当前栈的最大值
+
+    while (n--) {
+        int op;
+        cin &gt;&gt; op;
+
+        if (op == 0) {
+            int x;
+            cin &gt;&gt; x;
+            st.push(x);
+            mx.push(mx.empty() ? x : max(mx.top(), x));
+        } else if (op == 1) {
+            if (!st.empty()) {
+                st.pop();
+                mx.pop();
+            }
+        } else {
+            cout &lt;&lt; (mx.empty() ? 0 : mx.top()) &lt;&lt; &quot;\n&quot;;
+        }
+    }
+    return 0;
+}
+</code></pre>
+<h2 id="三-单调栈">三、单调栈</h2>
+<h3 id="模板题-p5788">模板题 P5788</h3>
+<p><strong>题意</strong>：给出数列 <code>a[1..n]</code>，求每个位置<strong>右侧第一个比它大的元素的下标</strong>，不存在输出 0。</p>
+<p><strong>思路</strong>：维护一个「下标栈」，栈内元素对应的值单调递减。新元素进来时，把所有比它小的栈顶弹掉，被弹掉的元素，答案就是当前下标。</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin &gt;&gt; n;
+
+    vector&lt;int&gt; a(n + 1);
+    for (int i = 1; i &lt;= n; i++) cin &gt;&gt; a[i];
+
+    vector&lt;int&gt; ans(n + 1, 0);
+    stack&lt;int&gt; st;                 // 存下标
+
+    for (int i = 1; i &lt;= n; i++) {
+        while (!st.empty() &amp;&amp; a[st.top()] &lt; a[i]) {
+            ans[st.top()] = i;     // i 就是它右边第一个更大的位置
+            st.pop();
+        }
+        st.push(i);
+    }
+
+    for (int i = 1; i &lt;= n; i++) cout &lt;&lt; ans[i] &lt;&lt; &quot; \n&quot;[i == n];
+    return 0;
+}
+</code></pre>
+<p>要点：</p>
+<ul>
+<li>栈里存<strong>下标</strong>，比较时用 <code>a[st.top()]</code></li>
+<li>每个元素最多进栈、出栈各一次，总复杂度 <code>O(n)</code></li>
+<li>求「右侧第一个更大」用递减栈；求「右侧第一个更小」把比较号反向即可</li>
+</ul>
+<h3 id="同类-仰望奶牛">同类：仰望奶牛</h3>
+<p><strong>题意</strong>：每头奶牛向右看，求最近的、比它高的那头牛的编号。</p>
+<p>和模板题完全一样，只是输出「下标」而不是 0：</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin &gt;&gt; n;
+
+    vector&lt;int&gt; h(n + 1), res(n + 1, 0);
+    for (int i = 1; i &lt;= n; i++) cin &gt;&gt; h[i];
+
+    stack&lt;int&gt; st;
+    for (int i = 1; i &lt;= n; i++) {
+        while (!st.empty() &amp;&amp; h[st.top()] &lt; h[i]) {
+            res[st.top()] = i;
+            st.pop();
+        }
+        st.push(i);
+    }
+
+    for (int i = 1; i &lt;= n; i++) cout &lt;&lt; res[i] &lt;&lt; &quot; \n&quot;[i == n];
+    return 0;
+}
+</code></pre>
+<h2 id="四-单调队列">四、单调队列</h2>
+<h3 id="模板题-p1886-滑动窗口">模板题 P1886 滑动窗口</h3>
+<p><strong>题意</strong>：长度为 <code>n</code> 的序列，窗口大小 <code>k</code> 从左往右滑，每次输出窗口内的最小值与最大值。</p>
+<p><strong>思路</strong>：维护一个<strong>下标</strong>的双端队列，队列里的下标对应值单调递增（求最小值时）。</p>
+<ul>
+<li>新元素入队前，把队尾所有比它大的弹掉（它们不可能再成为答案）</li>
+<li>队首如果已经滑出窗口（下标 <code>&lt;= i - k</code>），从队首弹出</li>
+<li>此时队首就是窗口最小值</li>
+</ul>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n, k;
+    cin &gt;&gt; n &gt;&gt; k;
+
+    vector&lt;int&gt; a(n + 1);
+    for (int i = 1; i &lt;= n; i++) cin &gt;&gt; a[i];
+
+    // 最小值
+    deque&lt;int&gt; dq;
+    for (int i = 1; i &lt;= n; i++) {
+        while (!dq.empty() &amp;&amp; a[dq.back()] &gt;= a[i]) dq.pop_back();
+        dq.push_back(i);
+        if (dq.front() &lt;= i - k) dq.pop_front();
+        if (i &gt;= k) cout &lt;&lt; a[dq.front()] &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; &quot;\n&quot;;
+
+    // 最大值：把比较号反过来
+    dq.clear();
+    for (int i = 1; i &lt;= n; i++) {
+        while (!dq.empty() &amp;&amp; a[dq.back()] &lt;= a[i]) dq.pop_back();
+        dq.push_back(i);
+        if (dq.front() &lt;= i - k) dq.pop_front();
+        if (i &gt;= k) cout &lt;&lt; a[dq.front()] &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; &quot;\n&quot;;
+    return 0;
+}
+</code></pre>
+<h2 id="五-优先队列">五、优先队列</h2>
+<h3 id="合并果子-p1090">合并果子（P1090）</h3>
+<p><strong>题意</strong>：<code>n</code> 堆果子，每次合并两堆，消耗等于两堆重量之和；求合并成一堆的最小总消耗。</p>
+<p><strong>思路</strong>：每次取最小的两堆合并（哈夫曼思想），用<strong>小根堆</strong>维护。</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+
+    int n;
+    cin &gt;&gt; n;
+
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; pq;   // 小根堆
+    for (int i = 0; i &lt; n; i++) {
+        int x;
+        cin &gt;&gt; x;
+        pq.push(x);
+    }
+
+    long long ans = 0;
+    while (pq.size() &gt; 1) {
+        int a = pq.top(); pq.pop();
+        int b = pq.top(); pq.pop();
+        ans += a + b;
+        pq.push(a + b);
+    }
+
+    cout &lt;&lt; ans &lt;&lt; &quot;\n&quot;;
+    return 0;
+}
+</code></pre>
+<p><code>priority_queue&lt;int&gt;</code> 默认是<strong>大根堆</strong>；要小根堆得写成 <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>。</p>
+<h2 id="六-三种结构的区别">六、三种结构的区别</h2>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>解决的问题</th>
+<th>复杂度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单调栈</td>
+<td>找「左/右第一个更大/更小」</td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>单调队列</td>
+<td>滑动窗口最值</td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>优先队列</td>
+<td>动态取最值（不断插入删除）</td>
+<td>单次 <code>O(log n)</code></td>
+</tr>
+</tbody></table>
+<details class="note-changes"><summary>本篇改动（发布前校对）</summary>
+<ol>
+<li>原文「血色先锋队」把方向数组写成 <code>int dx = {0, 1, 0, -1};</code>（漏了 <code>[4]</code>，编译不过），且输入是 1-based 却直接当 0-based 用。已修正为 <code>int dx[4]</code> 并做了 <code>--x; --y;</code> 的坐标转换。</li>
+<li>原文「最大栈」的代码有多处编译错误：<code>int s; cin &gt;&gt; s;</code> 后再 <code>if (s == &quot;0 X&quot;)</code>（<code>int</code> 不能和字符串比）、<code>q.push(x)</code> 里 <code>q</code> 未定义、查询分支没有输出。已按题意重写为双栈实现。</li>
+<li>单调栈模板原文先 <code>vector&lt;int&gt; nums(n);</code> 后 <code>cin &gt;&gt; n;</code>（<code>n</code> 未初始化），且 <code>res</code> 存的是<strong>值</strong>而不是<strong>下标</strong>，与 P5788 要求的下标不符。已修正，并保留「栈存下标」的注释。</li>
+<li>「单调队列」原文件是空的（0 字节），已按课堂进度补上 P1886 的完整实现。</li>
+<li>「仰望奶牛」原文 <code>cout &lt;&lt; res[i] + 1</code>，但 <code>res</code> 存的是 0-based 下标、题目要 1-based 编号；且没有 <code>return 0</code>。已改为存 1-based 下标、直接输出。</li>
+<li>合并果子改用 <code>ios::sync_with_stdio(false)</code> 替代宏，并补「大根堆 vs 小根堆」的说明。</li>
+</ol>
+
+</details>
+
+      </div>
+      <div class="prose__foot">
+        <a class="btn btn--ghost" href="/#algo">← 返回算法课列表</a>
+        <a class="btn btn--ghost" href="/notes/algo/07-monotonic.md">下载 Markdown 原文</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Ago影 · 一亩三分地</p>
+    <p class="footer__meta"><a href="https://github.com/Agoying/Agoying.github.io" target="_blank" rel="noopener">源码</a><span class="dot">·</span><a href="https://github.com/Agoying" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -156,7 +156,9 @@ function collect(dir) {
 const PUBLISHED = new Set(collect(NOTES).map((f) => path.basename(f, '.md')));
 
 function render(file) {
-  const raw = fs.readFileSync(file, 'utf8');
+  const source = fs.readFileSync(file, 'utf8');
+  const { stripped, store: detailStore } = liftDetails(source);
+  const raw = stripped;
   const { text, restore } = extractMath(raw);
 
   const titleMatch = text.match(/^#\s+(.+)$/m);
@@ -166,6 +168,7 @@ function render(file) {
   marked.setOptions({ mangle: false, headerIds: false, gfm: true, breaks: false });
   let html = marked.parse(cleaned);
   html = restore(html);
+  html = restoreDetails(html, detailStore);
   const { body, toc } = withToc(html);
   const ids = new Set([...body.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
   const fixedBody = fixLocalLinks(body, ids);
@@ -174,9 +177,28 @@ function render(file) {
   const base = path.basename(file, '.md');
   const rawHref = `/notes/${relDir ? relDir + '/' : ''}${base}.md`;
 
+  const isAlgo = relDir === 'algo';
+  const SECTION_LABEL = isAlgo ? '算法课' : 'C++ 笔记';
+  const SECTION_HREF = isAlgo ? '/#algo' : '/#cpp';
+  const SECTION_BACK = isAlgo ? '算法课' : ' C++ 笔记';
+  const NAV = [
+    ['/#home', '首页'],
+    ['/#cpp', 'C++ 笔记'],
+    ['/#algo', '算法课'],
+    ['/#android', 'Android'],
+    ['/#windows', 'Windows'],
+    ['/#files', '资料'],
+  ]
+    .map(([href, label]) => `<a href="${href}"${href === SECTION_HREF ? ' class="is-current"' : ''}>${label}</a>`)
+    .join('\n      ');
+
   const page = TEMPLATE
     .replaceAll('{{TITLE}}', escapeHtml(title))
-    .replace('{{DESC}}', escapeHtml(title + ' — Ago影的 C++ 学习笔记'))
+    .replace('{{DESC}}', escapeHtml(title + ' — Ago影的' + SECTION_LABEL))
+    .replace('{{NAV}}', NAV)
+    .replaceAll('{{SECTION_LABEL}}', SECTION_LABEL)
+    .replaceAll('{{SECTION_BACK}}', SECTION_BACK)
+    .replaceAll('{{SECTION_HREF}}', SECTION_HREF)
     .replace('{{TOC}}', toc)
     .replace('{{BODY}}', `<h1 class="prose__title">${escapeHtml(title)}</h1>\n${fixedBody}`)
     .replaceAll('{{RAW}}', rawHref);
@@ -184,6 +206,36 @@ function render(file) {
   const outFile = file.replace(/\.md$/, '.html');
   fs.writeFileSync(outFile, page, 'utf8');
   return { outFile, title, headings: toc.split('class="note-toc__item').length - 1, bytes: page.length };
+}
+
+/** 把一段 markdown 渲染成 HTML（公式照样过 KaTeX） */
+function renderChunk(src) {
+  const { text, restore } = extractMath(src);
+  return restore(marked.parse(text));
+}
+
+/**
+ * 笔记末尾的 <details class="note-changes"> 是原生 HTML 块，marked 不会解析里面的 markdown，
+ * 于是先把内容抽出来单独渲染，最后再拼回去。
+ */
+function liftDetails(md) {
+  const store = [];
+  const stripped = md.replace(/<details class="note-changes">([\s\S]*?)<\/details>/g, (_, inner) => {
+    const m = inner.match(/<summary>([\s\S]*?)<\/summary>/);
+    const summary = m ? m[1].replace(/<[^>]+>/g, "").trim() : "本篇改动";
+    const body = m ? inner.replace(/<summary>[\s\S]*?<\/summary>/, "") : inner;
+    store.push({ summary, body: body.trim() });
+    return `\n\n@@DETAILS${store.length - 1}@@\n\n`;
+  });
+  return { stripped, store };
+}
+
+function restoreDetails(html, store) {
+  return html.replace(/(?:<p>)?@@DETAILS(\d+)@@(?:<\/p>)?/g, (_, i) => {
+    const d = store[Number(i)];
+    if (!d) return "";
+    return `<details class="note-changes"><summary>${d.summary}</summary>\n${renderChunk(d.body)}\n</details>`;
+  });
 }
 
 function escapeHtml(s) {

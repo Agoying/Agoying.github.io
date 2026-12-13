@@ -718,6 +718,106 @@ html[data-theme="light"] .plot__seed {
 .card:hover { border-color: var(--line-strong); background: var(--card-hover); }
 .card:hover::before { opacity: 1; }
 
+/* ---------- 算法课列表 ---------- */
+.algo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+.algo-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.05rem 1.15rem;
+  text-decoration: none;
+  color: inherit;
+}
+.algo-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  padding-top: 0.3rem;
+}
+.algo-card__body h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.algo-card__body p {
+  margin-top: 0.3rem;
+  font-size: 0.83rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+.algo-card__tags {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+.algo-card__tags span {
+  font-size: 0.66rem;
+  line-height: 1.6;
+  padding: 0 0.42rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted-2);
+}
+.algo-card__go {
+  align-self: center;
+  color: var(--muted-2);
+  transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.algo-card:hover .algo-card__go {
+  color: var(--gold);
+  transform: translateX(3px);
+}
+@media (max-width: 780px) {
+  .algo-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 1180px) {
+  .nav__links { gap: 0.02rem; }
+  .nav__links a { padding-inline: 0.5rem; font-size: 0.78rem; }
+}
+
+/* ---------- 笔记页：本篇改动 ---------- */
+.note-changes {
+  margin-top: 2.4rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.note-changes > summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  list-style: none;
+}
+.note-changes > summary::-webkit-details-marker { display: none; }
+.note-changes > summary::before {
+  content: "+ ";
+  color: var(--gold);
+}
+.note-changes[open] > summary::before { content: "− "; }
+.note-changes > summary:hover { color: var(--ink-strong); }
+.note-changes ol,
+.note-changes ul {
+  margin: 0.7rem 0 0.2rem;
+  padding-left: 1.3rem;
+  list-style: decimal;
+  display: grid;
+  gap: 0.35rem;
+  line-height: 1.7;
+}
+.note-changes li::marker { color: var(--muted-2); font-size: 0.8em; }
+
 /* ---------- 笔记卡片 ---------- */
 
 .notes {

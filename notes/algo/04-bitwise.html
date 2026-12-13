@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四课：位运算 · Ago影的一亩三分地</title>
+<meta name="description" content="第四课：位运算 — Ago影的算法课">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="page-note">
+<div class="grain" aria-hidden="true"></div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark"><img src="/assets/img/avatar.svg" alt="" width="30" height="30"></span>
+      <span class="brand__text">Ago影<em>的一亩三分地</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="主导航">
+      <a href="/#home">首页</a>
+      <a href="/#cpp">C++ 笔记</a>
+      <a href="/#algo" class="is-current">算法课</a>
+      <a href="/#android">Android</a>
+      <a href="/#windows">Windows</a>
+      <a href="/#files">资料</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="note-page">
+  <div class="wrap note-page__grid">
+    <aside class="note-toc" aria-label="目录">
+      <p class="note-toc__title">本页目录</p>
+      <a class="note-toc__item lv2" href="#一-原码-反码-补码">一、原码、反码、补码</a>
+      <a class="note-toc__item lv3" href="#原码">原码</a>
+      <a class="note-toc__item lv3" href="#反码">反码</a>
+      <a class="note-toc__item lv3" href="#补码">补码</a>
+      <a class="note-toc__item lv2" href="#二-按位取反">二、~ 按位取反</a>
+      <a class="note-toc__item lv3" href="#运算符优先级-从高到低">运算符优先级（从高到低）</a>
+      <a class="note-toc__item lv2" href="#三-amp-按位与">三、&amp; 按位与</a>
+      <a class="note-toc__item lv2" href="#四-按位或">四、| 按位或</a>
+      <a class="note-toc__item lv2" href="#五-按位异或">五、^ 按位异或</a>
+      <a class="note-toc__item lv2" href="#六-掩码与-二进制倒置">六、掩码与「二进制倒置」</a>
+      <a class="note-toc__item lv2" href="#七-移位">七、移位</a>
+      <a class="note-toc__item lv2" href="#八-逻辑运算">八、逻辑运算</a>
+      <a class="note-toc__back" href="/#algo">← 回到算法课</a>
+    </aside>
+    <article class="prose">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/#algo">算法课</a><span>/</span><b>第四课：位运算</b></p>
+      <div class="note-panel">
+        <h1 class="prose__title">第四课：位运算</h1>
+<h2 id="一-原码-反码-补码">一、原码、反码、补码</h2>
+<p><code>int</code> 的最高位是符号位。以 16 位为例：</p>
+<h3 id="原码">原码</h3>
+<p>正负数的数值位相同，只有符号位不同。</p>
+<pre><code class="language-text"> 5 : 0000 0000 0000 0101
+-5 : 1000 0000 0000 0101
+</code></pre>
+<p>缺点：有两个零（<code>+0</code> 与 <code>-0</code>）。</p>
+<pre><code class="language-text"> 0000 0000 0000 0000
+ 1000 0000 0000 0000
+</code></pre>
+<h3 id="反码">反码</h3>
+<p>负数把原码的数值位按位取反（符号位不变）。</p>
+<pre><code class="language-text">-5 : 1111 1111 1111 1010
+-0 : 1111 1111 1111 1111
+</code></pre>
+<p>缺点同原码：仍然是两个零。</p>
+<h3 id="补码">补码</h3>
+<p><strong>负数</strong>的补码 = 对应正数按位取反再加 1；正数的补码就是它本身。</p>
+<pre><code class="language-text"> 5 : 0000 0000 0000 0101
+-5 : 1111 1111 1111 1011
+-1 : 1111 1111 1111 1111
+max: 0111 1111 1111 1111  =  2^(n-1) - 1
+min: 1000 0000 0000 0000  = -2^(n-1)
+</code></pre>
+<p>优点：只有补码有唯一的零，计算机内部统一用补码表示整数。</p>
+<p>比原码、反码多表示一个数：<code>-2^(n-1)</code> 也在范围内，另外两种表示法的下限只能到 <code>-2^(n-1) + 1</code>。</p>
+<h2 id="二-按位取反">二、<code>~</code> 按位取反</h2>
+<p>对每一位取反，运算按补码进行。</p>
+<pre><code class="language-text"> 5 : 0000 0000 0000 0101
+~5 : 1111 1111 1111 1010   = -6
+</code></pre>
+<pre><code class="language-cpp">~5;            // -6
+~(1 &lt;&lt; 12);    // 只把第 12 位取反，其余位保持不变
+</code></pre>
+<h3 id="运算符优先级-从高到低">运算符优先级（从高到低）</h3>
+<pre><code class="language-text">~
++  -  *  /  %
+==  !=
+&amp;
+^
+|
+</code></pre>
+<p><code>bool</code> 只有两个值：<code>true</code> 为 1，<code>false</code> 为 0。</p>
+<p>优先级坑一：</p>
+<pre><code class="language-cpp">if (x &amp; 1 == 1)      // 错误：== 先算，等价于 x &amp; (1 == 1) 即 x &amp; 1
+if ((x &amp; 1) == 1)    // 正确
+</code></pre>
+<p>优先级坑二：</p>
+<pre><code class="language-cpp">if (a | b &amp; c)       // 错误：&amp; 先算，等价于 a | (b &amp; c)
+if ((a | b) &amp; c)     // 想要这个意思就得加括号
+</code></pre>
+<h2 id="三-amp-按位与">三、<code>&amp;</code> 按位与</h2>
+<p>两位都为 1 才为 1；有 0 就是 0。对 0 敏感，对 1 不敏感。</p>
+<pre><code class="language-text"> 0000 1001 1110 0110
+&amp;0000 0000 0000 0001
+---------------------
+ 0000 0000 0000 0000
+</code></pre>
+<p>常见用法：</p>
+<ul>
+<li>判奇偶，比 <code>% 2</code> 快：<code>(n &amp; 1) == 0</code> 为偶数，<code>1</code> 为奇数</li>
+<li>取第 <code>k</code> 位：<code>(n &gt;&gt; k) &amp; 1</code></li>
+<li>清除第 <code>k</code> 位：<code>n &amp; ~(1 &lt;&lt; k)</code></li>
+<li>判断某位是不是 1：<code>n &amp; (1 &lt;&lt; k)</code></li>
+</ul>
+<h2 id="四-按位或">四、<code>|</code> 按位或</h2>
+<p>两位都为 0 才为 0；有 1 就是 1。对 1 敏感，对 0 不敏感。</p>
+<p>常见用法：</p>
+<ul>
+<li>把第 <code>k</code> 位置 1：<code>n | (1 &lt;&lt; k)</code></li>
+<li>把低 <code>k</code> 位全置 1：<code>n | ((1 &lt;&lt; k) - 1)</code></li>
+</ul>
+<h2 id="五-按位异或">五、<code>^</code> 按位异或</h2>
+<p>相同为 0，不同为 1。</p>
+<p>性质：</p>
+<pre><code class="language-text">a ^ a = 0
+a ^ 0 = a
+</code></pre>
+<p>用法一：翻转第 <code>k</code> 位</p>
+<pre><code class="language-text">1000 0100 ^ (1 &lt;&lt; 3)   // 第 3 位翻转
+1000 0100 ^ (1 &lt;&lt; 4)   // 第 4 位翻转
+</code></pre>
+<p>用法二：不用临时变量交换两个数</p>
+<pre><code class="language-cpp">a = a ^ b;
+b = a ^ b;   // 此时 b == 原来的 a
+a = a ^ b;   // 此时 a == 原来的 b
+</code></pre>
+<p>原理就是 <code>x ^ x = 0</code>、<code>x ^ 0 = x</code>。</p>
+<p><strong>问题：判断 <code>x</code> 与 <code>y</code> 是否同号</strong></p>
+<pre><code class="language-cpp">(x ^ y) &gt;= 0    // 符号位相同则异或结果非负
+</code></pre>
+<p><strong>异或前缀和</strong></p>
+<pre><code class="language-text">p[i] = p[i - 1] ^ a[i]
+</code></pre>
+<p>区间 <code>[l, r]</code> 的异或和就是 <code>p[r] ^ p[l - 1]</code>。</p>
+<h2 id="六-掩码与-二进制倒置">六、掩码与「二进制倒置」</h2>
+<p>常见掩码（32 位）：</p>
+<pre><code class="language-text">0101 0101 ... 0101  -&gt;  0x55555555
+0011 0011 ... 0011  -&gt;  0x33333333
+0000 1111 ... 1111  -&gt;  0x0F0F0F0F
+0000 0000 1111 1111 0000 0000 1111 1111  -&gt;  0x00FF00FF
+</code></pre>
+<p>以 8 位为例，把 <code>1001 1101</code> 倒置成 <code>1011 1001</code>，用的是「先两两换、再四四换、再八八换」：</p>
+<pre><code class="language-cpp">// 32 位无符号整数的二进制倒置
+uint32_t reverseBits(uint32_t x) {
+    x = ((x &gt;&gt; 1)  &amp; 0x55555555u) | ((x &amp; 0x55555555u) &lt;&lt; 1);   // 两两交换
+    x = ((x &gt;&gt; 2)  &amp; 0x33333333u) | ((x &amp; 0x33333333u) &lt;&lt; 2);   // 四四交换
+    x = ((x &gt;&gt; 4)  &amp; 0x0F0F0F0Fu) | ((x &amp; 0x0F0F0F0Fu) &lt;&lt; 4);   // 八八交换
+    x = ((x &gt;&gt; 8)  &amp; 0x00FF00FFu) | ((x &amp; 0x00FF00FFu) &lt;&lt; 8);
+    x = (x &gt;&gt; 16) | (x &lt;&lt; 16);
+    return x;
+}
+</code></pre>
+<h2 id="七-移位">七、移位</h2>
+<ul>
+<li><code>&lt;&lt;</code> 左移：低位补 0，相当于乘 2 的幂（注意溢出）</li>
+<li><code>&gt;&gt;</code> 右移：无符号数高位补 0；有符号负数由实现决定（通常算术右移，补符号位）</li>
+</ul>
+<h2 id="八-逻辑运算">八、逻辑运算</h2>
+<ul>
+<li><code>&amp;&amp;</code> 逻辑与：两边都为真才为真，有短路</li>
+<li><code>||</code> 逻辑或：任一边为真就为真，有短路</li>
+</ul>
+<p><code>&amp;</code> / <code>|</code> 是按位运算，不短路；<code>&amp;&amp;</code> / <code>||</code> 是逻辑运算，会短路。两者不要混用。</p>
+<details class="note-changes"><summary>本篇改动（发布前校对）</summary>
+<ol>
+<li>补码定义原文写「对正数取反 +1」，方向反了：应该是<strong>负数</strong>的补码 = 对应正数按位取反加一。已改正，并补上「正数的补码就是它本身」。</li>
+<li>反码示例 <code>-5:1111 1111 11111 1010</code> 多了几位，已改为 16 位的 <code>1111 1111 1111 1010</code>。</li>
+<li>「取第 k 位」原文只写了「清除第 k 位」的式子，已补上 <code>(n &gt;&gt; k) &amp; 1</code>，并区分「取位 / 清位 / 置位 / 判位」四种写法。</li>
+<li><code>n &amp; 1 == 0</code> 这种会踩优先级的写法，统一改成 <code>(n &amp; 1) == 0</code>（后文本来就讲了这个问题，前后保持一致）。</li>
+<li>掩码一节原文的式子写成 <code>((x&gt;&gt;1)&amp;(1.)|(x&amp;(1.))&lt;&lt;1)</code>，<code>(1.)</code>/<code>(2.)</code>/<code>(3.)</code> 是漏写，且缺括号。已换成正确的 <code>0x55555555 / 0x33333333 / 0x0F0F0F0F</code> 版本，并给出完整 <code>reverseBits</code>。</li>
+<li>补了「逻辑与/或会短路，按位与/或不短路」的区别（原文只列了符号）。</li>
+</ol>
+
+</details>
+
+      </div>
+      <div class="prose__foot">
+        <a class="btn btn--ghost" href="/#algo">← 返回算法课列表</a>
+        <a class="btn btn--ghost" href="/notes/algo/04-bitwise.md">下载 Markdown 原文</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Ago影 · 一亩三分地</p>
+    <p class="footer__meta"><a href="https://github.com/Agoying/Agoying.github.io" target="_blank" rel="noopener">源码</a><span class="dot">·</span><a href="https://github.com/Agoying" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
