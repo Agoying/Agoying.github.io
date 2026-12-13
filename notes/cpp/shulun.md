@@ -1,5 +1,9 @@
 # 1.数论
 [toc]
+
+## 1.0前言
+
+> 好好看，写的够简单了
 ## 1.1取模
 ### 1.1.2同余
 - 定义：
@@ -158,6 +162,28 @@ int main() {
 - 找到所有质因数，$\varphi{(n)} = n\cdot(1-\frac{1}{a_{1}}) \cdot (1-\frac{1}{a_{2}}) \cdot ... \cdot (1-\frac{1}{a_{n}})$
 其中，对 $n$来说，$n$ 的所有质因数组成的数为数组 $a$ 
 - 特别的，若 $n$ 为质数，则 $\varphi{(n)} = n-1$
+- 统一写法：\(\varphi(n)=n\cdot \prod_{p\mid n}\left(1-\frac1p\right)\)（连乘遍历的是 n 的**不同质因数**）
+
+```c++
+typedef long long ll;
+ll phi(ll x) {
+    ll res = x;                        // 初始结果等于 x，公式：φ(x)=x·∏(1-1/p)
+    for (ll i = 2; i * i <= x; ++i) {  // 枚举到 sqrt(x)，找质因子
+        if (x % i == 0) {              // i 是 x 的质因子
+            res = res / i * (i - 1);   // 乘上 (1 - 1/i)，先除后乘防溢出
+            while (x % i == 0) {       // 把 i 除干净，保证每个质因子只算一次
+                x /= i;
+            }
+        }
+    }
+    if (x > 1) {                       // 剩下的 x > 1，说明它本身也是质因子
+        res = res / x * (x - 1);
+    }
+    return res;
+}
+```
+
+例题见 [欧拉函数 Ⅰ 的完整题解](/notes/algo/12-phi-kmp.html)。
 > 重要性质：**积性函数**
 如果 \(\gcd(a,b)=1\)，即a与b互质，则 \(\boldsymbol{\varphi(ab)=\varphi(a)\cdot\varphi(b)}\)
 ### 1.3.2欧拉定理

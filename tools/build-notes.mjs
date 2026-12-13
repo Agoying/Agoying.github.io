@@ -191,6 +191,8 @@ function render(file) {
     '11-number-theory-3': ['数论', 'cat-nt'],
     '12-phi-kmp': ['数论', 'cat-nt'],
     shulun: ['数论', 'cat-nt'],
+    'discrete-math': ['离散与组合', 'cat-discrete'],
+    'permutation-combination': ['离散与组合', 'cat-discrete'],
     crt: ['数论', 'cat-nt'],
   };
   const [CATEGORY, CAT_ANCHOR] = CATEGORIES[base] || ['C++ 笔记', ''];

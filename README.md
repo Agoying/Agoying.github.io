@@ -14,7 +14,7 @@
 | 区块 | 内容 | 位置 |
 | --- | --- | --- |
 | 首屏 `#home` | 一句话介绍 + 三个入口 | `index.html` |
-| C++ 笔记 `#cpp` | 一个入口进到仓库页 `notes/`：按基础、排序、图、数据结构、树、数论分类，共 14 篇 | `notes/index.html` + `notes/algo/*.md` → `*.html` |
+| C++ 笔记 `#cpp` | 一个入口进到仓库页 `notes/`：按基础、排序、图、数据结构、树、数论分类，共 14 篇 | `notes/index.html` + `notes/{algo,cpp,math}/*.md` → `*.html` |
 
 | Android `#android` | 左：作者的小工具（DailyTodo、HyperReplay）；右：关于 root（Magisk 模块、刷机救砖、root 折腾） | `index.html` |
 | Windows `#windows` | 单文件小工具（DailyTodo.exe 已上线，另外两张卡是占位） | `index.html` |

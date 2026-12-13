@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C++ 笔记 · Ago影的一亩三分地</title>
-<meta name="description" content="C++ 集训笔记的仓库视图：基础语法、排序与查找、图与搜索、数据结构、树、数论，共 14 篇。">
+<meta name="description" content="C++ 笔记的仓库视图：基础语法、排序与查找、图与搜索、数据结构、树、数论、离散与组合，共 16 篇。">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -55,11 +55,11 @@
         <span class="repo__badge">Public</span>
       </h1>
       <p class="repo__desc">
-        集训十二课的整理稿，加上数论总览与中国剩余定理解题。按<b>基础</b>、<b>排序</b>、<b>图</b>、<b>数据结构</b>、<b>树</b>、<b>数论</b>分类，每篇末尾都写了发布前改了什么。
+        集训十二课的整理稿，加上数论总览、中国剩余定理题解，以及离散数学与排列组合两份新笔记。按<b>基础</b>、<b>排序</b>、<b>图</b>、<b>数据结构</b>、<b>树</b>、<b>数论</b>、<b>离散与组合</b>分类，每篇末尾都写了发布前改了什么。
       </p>
       <ul class="repo__meta">
-        <li>14 篇笔记</li>
-        <li>6 个分类</li>
+        <li>16 篇笔记</li>
+        <li>7 个分类</li>
         <li>Markdown + KaTeX</li>
         <li>更新于 2026-12</li>
       </ul>
@@ -81,6 +81,7 @@
           <a href="#cat-ds">数据结构<span>2</span></a>
           <a href="#cat-tree">树<span>1</span></a>
           <a href="#cat-nt">数论<span>6</span></a>
+          <a href="#cat-discrete">离散与组合<span>2</span></a>
         </nav>
       </aside>
 
@@ -229,6 +230,28 @@
           </div>
         </section>
 
+        <section class="tree" id="cat-discrete">
+          <div class="tree__head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h2>离散与组合</h2>
+            <span class="tree__count">2 篇</span>
+          </div>
+          <div class="tree__body">
+            <a class="tree__row" href="/notes/math/discrete-math.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">discrete-math.md</span>
+              <span class="tree__desc">集合、子集、并交补差与对称差、德摩根律</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/math/permutation-combination.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">permutation-combination.md</span>
+              <span class="tree__desc">加法与乘法原理、排列组合数、二项式定理、杨辉三角</span>
+              <span class="tree__time">12-13</span>
+            </a>
+          </div>
+        </section>
+
         <section class="repo__about" id="about-notes">
           <h2>说明</h2>
           <p>
@@ -240,7 +263,7 @@
             你的结论与例子都保留原样。
           </p>
           <ul class="repo__about-list">
-            <li>源文件：仓库 <code>notes/algo/</code>、<code>notes/cpp/</code></li>
+            <li>源文件：仓库 <code>notes/algo/</code>、<code>notes/cpp/</code>、<code>notes/math/</code></li>
             <li>重新生成：<code>node tools/build-notes.mjs</code></li>
             <li>导出：每篇页脚都能下载 Markdown 原文</li>
           </ul>
