@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 笔记 · Ago影的一亩三分地</title>
+<meta name="description" content="C++ 集训笔记的仓库视图：基础语法、排序与查找、图与搜索、数据结构、树、数论，共 14 篇。">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="page-repo">
+<div class="grain" aria-hidden="true"></div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark"><img src="/assets/img/avatar.svg" alt="" width="30" height="30"></span>
+      <span class="brand__text">Ago影<em>的一亩三分地</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="主导航">
+      <a href="/#home">首页</a>
+      <a href="/#cpp" class="is-current">C++ 笔记</a>
+      <a href="/#android">Android</a>
+      <a href="/#windows">Windows</a>
+      <a href="/#files">资料</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="repo">
+  <div class="wrap">
+    <p class="crumb"><a href="/">首页</a><span>/</span><b>C++ 笔记</b></p>
+
+    <div class="repo__head">
+      <h1 class="repo__title">
+        <svg class="ico repo__folder" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        <span class="repo__owner">Agoying</span><span class="repo__slash">/</span><b>cpp-notes</b>
+        <span class="repo__badge">Public</span>
+      </h1>
+      <p class="repo__desc">
+        集训十二课的整理稿，加上数论总览与中国剩余定理解题。按<b>基础</b>、<b>排序</b>、<b>图</b>、<b>数据结构</b>、<b>树</b>、<b>数论</b>分类，每篇末尾都写了发布前改了什么。
+      </p>
+      <ul class="repo__meta">
+        <li>14 篇笔记</li>
+        <li>6 个分类</li>
+        <li>Markdown + KaTeX</li>
+        <li>更新于 2026-12</li>
+      </ul>
+    </div>
+
+    <div class="repo__tabs" role="tablist" aria-label="仓库视图">
+      <span class="repo__tab is-active" role="tab" aria-selected="true">代码</span>
+      <a class="repo__tab" href="#about-notes" role="tab">说明</a>
+      <a class="repo__tab" href="/#files" role="tab">下载</a>
+    </div>
+
+    <div class="repo__layout">
+      <aside class="repo__side" aria-label="分类">
+        <p class="repo__side-title">分类</p>
+        <nav class="repo__side-list">
+          <a href="#cat-basic" class="is-active">基础语法与工具<span>3</span></a>
+          <a href="#cat-sort">排序与查找<span>1</span></a>
+          <a href="#cat-graph">图与搜索<span>1</span></a>
+          <a href="#cat-ds">数据结构<span>2</span></a>
+          <a href="#cat-tree">树<span>1</span></a>
+          <a href="#cat-nt">数论<span>6</span></a>
+        </nav>
+      </aside>
+
+      <div class="repo__main">
+        <section class="tree" id="cat-basic">
+          <div class="tree__head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h2>基础语法与工具</h2>
+            <span class="tree__count">3 篇</span>
+          </div>
+          <div class="tree__body">
+            <a class="tree__row" href="/notes/algo/01-review.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">01-review.md</span>
+              <span class="tree__desc">复习课：递归、二进制、二分查找、前缀和与差分</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/algo/04-bitwise.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">04-bitwise.md</span>
+              <span class="tree__desc">原码反码补码、取/清/置/判第 k 位、掩码与 reverseBits</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/algo/05-stl.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">05-stl.md</span>
+              <span class="tree__desc">array / vector / 链表 / stack / queue，外加网格 BFS 模板</span>
+              <span class="tree__time">12-13</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="tree" id="cat-sort">
+          <div class="tree__head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h2>排序与查找</h2>
+            <span class="tree__count">1 篇</span>
+          </div>
+          <div class="tree__body">
+            <a class="tree__row" href="/notes/algo/02-sort-binary.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">02-sort-binary.md</span>
+              <span class="tree__desc">八种排序的复杂度与稳定性，二分查找与二分答案</span>
+              <span class="tree__time">12-13</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="tree" id="cat-graph">
+          <div class="tree__head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h2>图与搜索</h2>
+            <span class="tree__count">1 篇</span>
+          </div>
+          <div class="tree__body">
+            <a class="tree__row" href="/notes/algo/03-dfs-bfs.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">03-dfs-bfs.md</span>
+              <span class="tree__desc">DFS / BFS 模板，连通块与岛屿面积，多源 BFS，线性 DP</span>
+              <span class="tree__time">12-13</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="tree" id="cat-ds">
+          <div class="tree__head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h2>数据结构</h2>
+            <span class="tree__count">2 篇</span>
+          </div>
+          <div class="tree__body">
+            <a class="tree__row" href="/notes/algo/06-stack-queue.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">06-stack-queue.md</span>
+              <span class="tree__desc">多源 BFS 复习、圆筒取球、最小栈与变式</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/algo/07-monotonic.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">07-monotonic.md</span>
+              <span class="tree__desc">单调栈、单调队列（滑动窗口）、优先队列与合并果子</span>
+              <span class="tree__time">12-13</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="tree" id="cat-tree">
+          <div class="tree__head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h2>树</h2>
+            <span class="tree__count">1 篇</span>
+          </div>
+          <div class="tree__body">
+            <a class="tree__row" href="/notes/algo/08-tree.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">08-tree.md</span>
+              <span class="tree__desc">树的表示与术语、二叉树的三种遍历、环形跑道</span>
+              <span class="tree__time">12-13</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="tree" id="cat-nt">
+          <div class="tree__head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h2>数论</h2>
+            <span class="tree__count">6 篇</span>
+          </div>
+          <div class="tree__body">
+            <a class="tree__row" href="/notes/algo/09-number-theory-1.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">09-number-theory-1.md</span>
+              <span class="tree__desc">因数倍数、互质、判素、埃氏筛与欧拉筛、二分答案 + BFS</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/algo/10-number-theory-2.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">10-number-theory-2.md</span>
+              <span class="tree__desc">平方倍数、无尽星域、同余、欧拉定理与逆元</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/algo/11-number-theory-3.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">11-number-theory-3.md</span>
+              <span class="tree__desc">埃氏筛复习、n! 末尾有几个零</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/algo/12-phi-kmp.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">12-phi-kmp.md</span>
+              <span class="tree__desc">欧拉函数 Ⅰ 的完整题解（试除法），KMP 待补</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/cpp/shulun.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">shulun.md</span>
+              <span class="tree__desc">数论总览：同余、筛法、快速幂、欧拉/费马/威尔逊/裴蜀、exgcd</span>
+              <span class="tree__time">12-13</span>
+            </a>
+            <a class="tree__row" href="/notes/cpp/crt.html">
+              <span class="tree__ext md">MD</span>
+              <span class="tree__name">crt.md</span>
+              <span class="tree__desc">中国剩余定理：P1495 曹冲养猪的完整题解</span>
+              <span class="tree__time">12-13</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="repo__about" id="about-notes">
+          <h2>说明</h2>
+          <p>
+            这些页面都是从 Markdown 直接构建的：公式在构建期就用 KaTeX 排版好，页面不需要任何运行时脚本；
+            代码块右上角的「复制」按钮可以整段拷走。
+          </p>
+          <p>
+            每篇末尾有一个「本篇改动」，记录发布前校对了什么——改的是编译不过的代码、写错的定义和断在半句的结论，
+            你的结论与例子都保留原样。
+          </p>
+          <ul class="repo__about-list">
+            <li>源文件：仓库 <code>notes/algo/</code>、<code>notes/cpp/</code></li>
+            <li>重新生成：<code>node tools/build-notes.mjs</code></li>
+            <li>导出：每篇页脚都能下载 Markdown 原文</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© <span id="year">2026</span> Ago影 · 一亩三分地</p>
+    <p class="footer__meta"><a href="https://github.com/Agoying/Agoying.github.io" target="_blank" rel="noopener">源码</a><span class="dot">·</span><a href="https://github.com/Agoying" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

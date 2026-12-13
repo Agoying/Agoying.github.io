@@ -177,19 +177,35 @@ function render(file) {
   const base = path.basename(file, '.md');
   const rawHref = `/notes/${relDir ? relDir + '/' : ''}${base}.md`;
 
-  const isAlgo = relDir === 'algo';
-  const SECTION_LABEL = isAlgo ? '算法课' : 'C++ 笔记';
-  const SECTION_HREF = isAlgo ? '/#algo' : '/#cpp';
-  const SECTION_BACK = isAlgo ? '算法课' : ' C++ 笔记';
+  const CATEGORIES = {
+    '01-review': ['基础语法与工具', 'cat-basic'],
+    '04-bitwise': ['基础语法与工具', 'cat-basic'],
+    '05-stl': ['基础语法与工具', 'cat-basic'],
+    '02-sort-binary': ['排序与查找', 'cat-sort'],
+    '03-dfs-bfs': ['图与搜索', 'cat-graph'],
+    '06-stack-queue': ['数据结构', 'cat-ds'],
+    '07-monotonic': ['数据结构', 'cat-ds'],
+    '08-tree': ['树', 'cat-tree'],
+    '09-number-theory-1': ['数论', 'cat-nt'],
+    '10-number-theory-2': ['数论', 'cat-nt'],
+    '11-number-theory-3': ['数论', 'cat-nt'],
+    '12-phi-kmp': ['数论', 'cat-nt'],
+    shulun: ['数论', 'cat-nt'],
+    crt: ['数论', 'cat-nt'],
+  };
+  const [CATEGORY, CAT_ANCHOR] = CATEGORIES[base] || ['C++ 笔记', ''];
+  const CAT_HREF = '/notes/' + (CAT_ANCHOR ? '#' + CAT_ANCHOR : '');
+  const SECTION_LABEL = 'C++ 笔记';
+  const SECTION_HREF = '/notes/';
+  const SECTION_BACK = ' C++ 笔记';
   const NAV = [
     ['/#home', '首页'],
     ['/#cpp', 'C++ 笔记'],
-    ['/#algo', '算法课'],
     ['/#android', 'Android'],
     ['/#windows', 'Windows'],
     ['/#files', '资料'],
   ]
-    .map(([href, label]) => `<a href="${href}"${href === SECTION_HREF ? ' class="is-current"' : ''}>${label}</a>`)
+    .map(([href, label]) => `<a href="${href}"${href === '/#cpp' ? ' class="is-current"' : ''}>${label}</a>`)
     .join('\n      ');
 
   const page = TEMPLATE
@@ -198,6 +214,8 @@ function render(file) {
     .replace('{{NAV}}', NAV)
     .replaceAll('{{SECTION_LABEL}}', SECTION_LABEL)
     .replaceAll('{{SECTION_BACK}}', SECTION_BACK)
+    .replaceAll('{{CATEGORY}}', CATEGORY)
+    .replaceAll('{{CAT_HREF}}', CAT_HREF)
     .replaceAll('{{SECTION_HREF}}', SECTION_HREF)
     .replace('{{TOC}}', toc)
     .replace('{{BODY}}', `<h1 class="prose__title">${escapeHtml(title)}</h1>\n${fixedBody}`)

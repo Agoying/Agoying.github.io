@@ -14,8 +14,8 @@
 | 区块 | 内容 | 位置 |
 | --- | --- | --- |
 | 首屏 `#home` | 一句话介绍 + 三个入口 | `index.html` |
-| C++ 笔记 `#cpp` | 数论、中国剩余定理（CRT）两篇，点进去是独立笔记页 | `notes/cpp/*.md` → `notes/cpp/*.html` |
-| 算法课 `#algo` | 集训十二课的整理稿（复习 → 排序 → 搜索 → 位运算 → STL → 栈队列 → 单调栈 → 树 → 数论四讲），每篇末尾有「本篇改动」 | `notes/algo/*.md` → `notes/algo/*.html` |
+| C++ 笔记 `#cpp` | 一个入口进到仓库页 `notes/`：按基础、排序、图、数据结构、树、数论分类，共 14 篇 | `notes/index.html` + `notes/algo/*.md` → `*.html` |
+
 | Android `#android` | 左：作者的小工具（DailyTodo、HyperReplay）；右：关于 root（Magisk 模块、刷机救砖、root 折腾） | `index.html` |
 | Windows `#windows` | 单文件小工具（DailyTodo.exe 已上线，另外两张卡是占位） | `index.html` |
 | 小玩意 `#toys` | 可交互的 three.js 圣诞树（内嵌 iframe，手机上退化为海报） | `toys/christmas-tree/` |

@@ -46,15 +46,15 @@
     <aside class="note-toc" aria-label="目录">
       <p class="note-toc__title">本页目录</p>
       {{TOC}}
-      <a class="note-toc__back" href="{{SECTION_HREF}}">← 回到{{SECTION_BACK}}</a>
+      <a class="note-toc__back" href="/notes/">← 返回笔记目录</a>
     </aside>
     <article class="prose">
-      <p class="crumb"><a href="/">首页</a><span>/</span><a href="{{SECTION_HREF}}">{{SECTION_LABEL}}</a><span>/</span><b>{{TITLE}}</b></p>
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/notes/">C++ 笔记</a><span>/</span><a href="{{CAT_HREF}}">{{CATEGORY}}</a><span>/</span><b>{{TITLE}}</b></p>
       <div class="note-panel">
         {{BODY}}
       </div>
       <div class="prose__foot">
-        <a class="btn btn--ghost" href="{{SECTION_HREF}}">← 返回{{SECTION_LABEL}}列表</a>
+        <a class="btn btn--ghost" href="/notes/">← 返回笔记目录</a>
         <a class="btn btn--ghost" href="{{RAW}}">下载 Markdown 原文</a>
       </div>
     </article>

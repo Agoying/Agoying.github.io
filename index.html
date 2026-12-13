@@ -33,7 +33,6 @@
     <nav class="nav__links" id="navLinks" aria-label="主导航">
       <a href="#home">首页</a>
       <a href="#cpp">C++ 笔记</a>
-        <a href="#algo">算法课</a>
       <a href="#android">Android</a>
       <a href="#windows">Windows</a>
           <a href="#toys">小玩意</a>
@@ -99,178 +98,32 @@
       <div class="sec-head reveal">
         <p class="eyebrow">01 — Notes</p>
         <h2 class="sec-title">C++ <span>笔记</span></h2>
-        <p>算法与数学的整理，公式是排版好的，代码可以直接抄。</p>
+        <p>只留一个入口：进去按图、树、数论分类翻，像逛一个代码仓库。</p>
         <span class="hairline"></span>
       </div>
 
-      <div class="notes">
-        <article class="card note-card reveal">
-          <div class="note-card__top">
-            <span class="note-card__idx">NOTE 01</span>
-            <span class="note-card__tags"><span>数学</span><span>模板</span></span>
+      <a class="card repo-entry reveal" href="notes/">
+        <div class="repo-entry__main">
+          <div class="repo-entry__title">
+            <svg class="ico repo-entry__folder" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <span>Agoying</span><span class="repo__slash">/</span><b>cpp-notes</b>
+            <span class="repo-entry__badge">Public</span>
           </div>
-          <h3><a href="notes/cpp/shulun.html">数论</a></h3>
-          <p>同余、质数与筛法、Miller–Rabin、快速幂，到欧拉定理、威尔逊、裴蜀、exgcd 与中国剩余定理，一条线串起来。</p>
-          <div class="note-card__meta">
-            <span>17 个小节</span>
-            <span>公式 + 代码</span>
-            <span>2026-12</span>
-          </div>
-          <a class="note-card__go" href="notes/cpp/shulun.html">
-            点击前往笔记
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="card note-card reveal">
-          <div class="note-card__top">
-            <span class="note-card__idx">NOTE 02</span>
-            <span class="note-card__tags"><span>题解</span><span>CRT</span></span>
-          </div>
-          <h3><a href="notes/cpp/crt.html">中国剩余定理（CRT）</a></h3>
-          <p>洛谷 P1495 曹冲养猪的完整题解：把同余方程组拆成 n 个构造解，用 exgcd 求逆元，最后取模的 <code>__int128</code> 写法。</p>
-          <div class="note-card__meta">
-            <span>题意 / 思路 / 代码</span>
-            <span>完整可交</span>
-            <span>2026-12</span>
-          </div>
-          <a class="note-card__go" href="notes/cpp/crt.html">
-            点击前往笔记
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-      </div>
-
-      <p class="notes__foot">
-        笔记源文件在仓库的 <code>notes/cpp/</code> 里，是 Markdown；改完跑 <code>node tools/build-notes.mjs</code> 重新生成页面。
-      </p>
-    </div>
-  </section>
-
-  <!-- ========== 算法课 ========== -->
-  <section class="section" id="algo">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">02 — Algo</p>
-        <h2 class="sec-title">算法<span>课</span></h2>
-        <p>把课上的板书和代码整理成十二篇，公式、模板、易错点都留在这儿。</p>
-        <span class="hairline"></span>
-      </div>
-
-      <div class="algo-grid">
-        <a class="card algo-card reveal" href="notes/algo/01-review.html">
-          <span class="algo-card__num">01</span>
-          <div class="algo-card__body">
-            <h3>复习课</h3>
-            <p>递归、二进制与二分查找、前缀和、差分，板书里的三份代码都在。</p>
-            <span class="algo-card__tags"><span>复习</span><span>板子</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/02-sort-binary.html">
-          <span class="algo-card__num">02</span>
-          <div class="algo-card__body">
-            <h3>排序与二分</h3>
-            <p>冒泡到计数排序的稳定性对比，以及整数/浮点二分的写法。</p>
-            <span class="algo-card__tags"><span>排序</span><span>二分</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/03-dfs-bfs.html">
-          <span class="algo-card__num">03</span>
-          <div class="algo-card__body">
-            <h3>DFS 与 BFS</h3>
-            <p>连通块与迷宫两类题，递归转栈、网格搜索的模板。</p>
-            <span class="algo-card__tags"><span>搜索</span><span>模板</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/04-bitwise.html">
-          <span class="algo-card__num">04</span>
-          <div class="algo-card__body">
-            <h3>位运算</h3>
-            <p>补码、四种常用位操作、lowbit 与位掩码。</p>
-            <span class="algo-card__tags"><span>位运算</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/05-stl.html">
-          <span class="algo-card__num">05</span>
-          <div class="algo-card__body">
-            <h3>STL 容器</h3>
-            <p>vector / map / set / deque 的取舍，链表与括号匹配。</p>
-            <span class="algo-card__tags"><span>STL</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/06-stack-queue.html">
-          <span class="algo-card__num">06</span>
-          <div class="algo-card__body">
-            <h3>栈与队列</h3>
-            <p>括号匹配、每日温度、多源 BFS 与最小栈。</p>
-            <span class="algo-card__tags"><span>栈</span><span>队列</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/07-monotonic.html">
-          <span class="algo-card__num">07</span>
-          <div class="algo-card__body">
-            <h3>单调栈与单调队列</h3>
-            <p>最大矩形、滑动窗口最值，以及血色先锋队那道 BFS。</p>
-            <span class="algo-card__tags"><span>单调</span><span>例题</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/08-tree.html">
-          <span class="algo-card__num">08</span>
-          <div class="algo-card__body">
-            <h3>树</h3>
-            <p>结点、度、深度、二叉树遍历，加上小红跑步的断边 BFS。</p>
-            <span class="algo-card__tags"><span>树</span><span>遍历</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/09-number-theory-1.html">
-          <span class="algo-card__num">09</span>
-          <div class="algo-card__body">
-            <h3>数论（一）</h3>
-            <p>因数倍数、互质、判素、埃氏筛与欧拉筛，配一道二分答案 + BFS。</p>
-            <span class="algo-card__tags"><span>数论</span><span>筛法</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/10-number-theory-2.html">
-          <span class="algo-card__num">10</span>
-          <div class="algo-card__body">
-            <h3>数论（二）</h3>
-            <p>平方倍数、无尽星域两道例题，接同余、欧拉定理与逆元。</p>
-            <span class="algo-card__tags"><span>数论</span><span>例题</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/11-number-theory-3.html">
-          <span class="algo-card__num">11</span>
-          <div class="algo-card__body">
-            <h3>数论（三）</h3>
-            <p>埃氏筛复习，n! 末尾有几个零，以及随堂代码的修正。</p>
-            <span class="algo-card__tags"><span>数论</span><span>阶乘</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="card algo-card reveal" href="notes/algo/12-phi-kmp.html">
-          <span class="algo-card__num">12</span>
-          <div class="algo-card__body">
-            <h3>数论（四）</h3>
-            <p>欧拉函数 Ⅰ 的完整题解（试除法），KMP 部分待补笔记。</p>
-            <span class="algo-card__tags"><span>数论</span><span>欧拉函数</span></span>
-          </div>
-          <svg class="ico algo-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-
-      <p class="notes__foot">
-        每篇都标了「本篇改动」，写清楚发布前校对了什么；源文件在仓库的 <code>notes/algo/</code>。
-      </p>
+          <p class="repo-entry__desc">
+            集训十二课的整理稿，加上数论总览与中国剩余定理题解，共 14 篇。
+            分类是：基础语法与工具、排序与查找、图与搜索、数据结构、树、数论。
+          </p>
+          <ul class="repo-entry__meta">
+            <li>14 篇笔记</li>
+            <li>6 个分类</li>
+            <li>Markdown + KaTeX</li>
+          </ul>
+        </div>
+        <span class="repo-entry__go">
+          进入笔记
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -278,7 +131,7 @@
   <section class="section" id="android">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">03 — Android</p>
+        <p class="eyebrow">02 — Android</p>
         <h2 class="sec-title">Android <span>这一摊</span></h2>
         <p>自己写的工具放一边，root 折腾的记录放另一边。</p>
         <span class="hairline"></span>
@@ -356,7 +209,7 @@
   <section class="section" id="windows">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">04 — Windows</p>
+        <p class="eyebrow">03 — Windows</p>
         <h2 class="sec-title">Windows <span>小工具</span></h2>
         <p>单文件、双击就能跑，不装运行库、不写注册表。</p>
         <span class="hairline"></span>
@@ -401,7 +254,7 @@
   <section class="section" id="toys">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">05 — Toys</p>
+        <p class="eyebrow">04 — Toys</p>
         <h2 class="sec-title">小玩意 <span>· 圣诞树</span></h2>
         <p>一棵能拖着转的圣诞树。拖拽旋转、滚轮缩放，按住鼠标让星光炸开。</p>
         <span class="hairline"></span>
@@ -442,7 +295,7 @@
   <section class="section" id="files">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">06 — Files</p>
+        <p class="eyebrow">05 — Files</p>
         <h2 class="sec-title">资料<span>下载</span></h2>
         <p>常用速查表放这儿，点下载就能拿走。</p>
         <span class="hairline"></span>
@@ -492,7 +345,7 @@
   <section class="section" id="about">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">07 — About</p>
+        <p class="eyebrow">06 — About</p>
         <h2 class="sec-title">关于<span>这块地</span></h2>
         <span class="hairline"></span>
       </div>
