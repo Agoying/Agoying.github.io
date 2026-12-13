@@ -7,3 +7,7 @@ desktop.ini
 .vscode/
 # build deps (only needed locally for tools/build-notes.mjs)
 tools/node_modules/
+
+# 同步工具的本地状态与备份
+notes/.backup/
+tools/.sync-state.json
