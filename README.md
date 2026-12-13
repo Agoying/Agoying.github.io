@@ -62,6 +62,18 @@ python -m http.server 8080     # 或 npx serve .
 3. 截一张 1600×900 的海报存成 `poster.jpg`（≤780px 宽时显示它，避免手机上跑 WebGL）；
 4. 导航里加一条 `#toys` 链接就够了，其余样式复用。
 
+## 同步算法文件夹（桌面一键）
+
+`tools\sync-notes.ps1` 把 `E:\GitHub\My-codes\VS Code\算法` 里的 Markdown 同步到站点并重建笔记页。
+桌面上的 `同步算法笔记.bat` 双击即可（内部就是 `chcp 65001` + `powershell -File tools\sync-notes.ps1`）。
+
+- 只同步 `$Map` 里映射过的文件：`1.数论.md → notes\cpp\shulun.md`、`中国剩余定理.md → notes\cpp\crt.md`、
+  `2.离散数学.md → notes\math\discrete-math.md`、`3.排列组合.md → notes\math\permutation-combination.md`。
+- **指纹基线**：`tools\.sync-state.json` 记着每个源文件上次同步时的 SHA256。
+  源文件没动过就一个字都不改站内文件（站内版本有排版整理，不能被冲掉）；真的改过了才覆盖，旧版先备份到 `notes\.backup\`。
+- 参数：`-DryRun` 只看会改什么、`-Force` 强制覆盖、`-NoBuild` 只同步不构建、`-Push` 顺手提交推送。
+- 新建的 Markdown 想上站，先在脚本的 `$Map` 里加一条映射，再跑一次。
+
 ## 三、写一篇新笔记
 
 1. 把 Markdown 丢进 `notes/cpp/`（例如 `notes/cpp/graph.md`），公式照常写 `$...$` / `$$...$$`；
