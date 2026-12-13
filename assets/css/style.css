@@ -445,6 +445,38 @@ html[data-theme="light"] .ico-moon { display: none; }
   color: var(--muted);
 }
 
+.hero__motto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.hero__motto-cn {
+  font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  text-indent: 0.14em;
+}
+
+.hero__motto-en {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.92;
+  text-indent: 0.22em;
+}
+
+.hero__motto-quote {
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
 .hero__lede b {
   font-weight: 500;
   color: var(--ink);
