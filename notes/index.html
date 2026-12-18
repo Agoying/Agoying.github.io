@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C++ 笔记 · Ago影的一亩三分地</title>
-<meta name="description" content="C++ 笔记的仓库视图：基础语法、排序与查找、图与搜索、数据结构、树、数论、离散与组合，共 16 篇。">
+<meta name="description" content="C++ 笔记的仓库视图：基础语法、排序与查找、图与搜索、数据结构、树、数论、离散与组合，共 33 篇（含 17 个算法模板）。">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -55,11 +55,11 @@
         <span class="repo__badge">Public</span>
       </h1>
       <p class="repo__desc">
-        集训十二课的整理稿，加上数论总览、中国剩余定理题解，以及离散数学与排列组合两份新笔记。按<b>基础</b>、<b>排序</b>、<b>图</b>、<b>数据结构</b>、<b>树</b>、<b>数论</b>、<b>离散与组合</b>分类，每篇末尾都写了发布前改了什么。
+        集训十二课的整理稿，加上数论总览、中国剩余定理题解，以及离散数学与排列组合两份新笔记。按<b>基础</b>、<b>排序</b>、<b>图</b>、<b>数据结构</b>、<b>树</b>、<b>数论</b>、<b>离散与组合</b>分类，外加一组<b>算法模板</b>，每篇末尾都写了发布前改了什么。
       </p>
       <ul class="repo__meta">
-        <li>16 篇笔记</li>
-        <li>7 个分类</li>
+        <li>33 篇笔记</li>
+        <li>8 个分类</li>
         <li>Markdown + KaTeX</li>
         <li>更新于 2026-12</li>
       </ul>
@@ -82,6 +82,7 @@
           <a href="#cat-tree">树<span>1</span></a>
           <a href="#cat-nt">数论<span>6</span></a>
           <a href="#cat-discrete">离散与组合<span>2</span></a>
+          <a href="#cat-tpl">算法模板<span>17</span></a>
         </nav>
       </aside>
 
@@ -252,18 +253,130 @@
           </div>
         </section>
 
+        <section class="tree" id="cat-tpl">
+          <div class="tree__head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h2>算法模板</h2>
+            <span class="tree__count">17 个</span>
+          </div>
+          <div class="tree__body">
+            <a class="tree__row" href="/notes/tpl/kmp.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">kmp.cpp</span>
+              <span class="tree__desc">next 数组 + 线性匹配，输出每个出现位置（0-based）</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/sparse-table.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">sparse-table.cpp</span>
+              <span class="tree__desc">预处理 Logn 与 f[i][j]，O(1) 回答区间最大值</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/bit-point-add-range-sum.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">bit-point-add-range-sum.cpp</span>
+              <span class="tree__desc">单点修改 + 前缀和查询</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/bit-range-add-point-query.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">bit-range-add-point-query.cpp</span>
+              <span class="tree__desc">差分放进树状数组：区间加改两个点，单点查是前缀和</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/bit-range-add-range-sum.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">bit-range-add-range-sum.cpp</span>
+              <span class="tree__desc">两棵树：前缀和 = s×Σd − Σ(d×i)</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/bit2d-range-add-range-sum.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">bit2d-range-add-range-sum.cpp</span>
+              <span class="tree__desc">四棵二维树状数组维护二维差分，容斥求矩形和</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/binary-heap.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">binary-heap.cpp</span>
+              <span class="tree__desc">上浮 up / 下沉 down：插入、取最小、删除最小</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/dijkstra-lite.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">dijkstra-lite.cpp</span>
+              <span class="tree__desc">暂时是空壳：只有空的 main，还没写</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/dijkstra.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">dijkstra.cpp</span>
+              <span class="tree__desc">邻接表 + 优先队列，不可达输出 2^31-1</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/kruskal.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">kruskal.cpp</span>
+              <span class="tree__desc">按边权排序 + 并查集合并，不连通输出 orz</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/lca.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">lca.cpp</span>
+              <span class="tree__desc">dfs 预处理 depth 与倍增表，logn = 20</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/graph-traversal.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">graph-traversal.cpp</span>
+              <span class="tree__desc">反向建图后从 n 倒序 dfs，求每个点能到达的最大编号</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/tree-diameter.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">tree-diameter.cpp</span>
+              <span class="tree__desc">两次 DFS：从任一点找最远点，再找一次</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/binary-tree-traversal.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">binary-tree-traversal.cpp</span>
+              <span class="tree__desc">递归写法，读入左右儿子，三种顺序各输出一行</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/graph-storage.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">graph-storage.cpp</span>
+              <span class="tree__desc">邻接矩阵 + 邻接表，同一张无向图存两份</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/scc-kosaraju.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">scc-kosaraju.cpp</span>
+              <span class="tree__desc">正图后序 + 反图逆序 dfs</span>
+              <span class="tree__time">12-18</span>
+            </a>
+            <a class="tree__row" href="/notes/tpl/topological-sort.html">
+              <span class="tree__ext cpp">CPP</span>
+              <span class="tree__name">topological-sort.cpp</span>
+              <span class="tree__desc">入度 0 入队、逐个删边，能判环</span>
+              <span class="tree__time">12-18</span>
+            </a>
+          </div>
+        </section>
+
         <section class="repo__about" id="about-notes">
           <h2>说明</h2>
           <p>
             这些页面都是从 Markdown 直接构建的：公式在构建期就用 KaTeX 排版好，页面不需要任何运行时脚本；
-            代码块右上角的「复制」按钮可以整段拷走。
+            代码块右上角的「复制」按钮可以整段拷走；模板页底下还能单独下载 .cpp。
           </p>
           <p>
             每篇末尾有一个「本篇改动」，记录发布前校对了什么——改的是编译不过的代码、写错的定义和断在半句的结论，
             你的结论与例子都保留原样。
           </p>
           <ul class="repo__about-list">
-            <li>源文件：仓库 <code>notes/algo/</code>、<code>notes/cpp/</code>、<code>notes/math/</code></li>
+            <li>源文件：仓库 <code>notes/algo/</code>、<code>notes/cpp/</code>、<code>notes/math/</code>、<code>notes/tpl/</code></li>
             <li>重新生成：<code>node tools/build-notes.mjs</code></li>
             <li>导出：每篇页脚都能下载 Markdown 原文</li>
           </ul>

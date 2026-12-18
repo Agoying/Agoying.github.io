@@ -1092,6 +1092,11 @@ html[data-theme="light"] .plot__seed {
   border: 1px solid var(--line-strong);
   color: var(--gold);
 }
+.tree__ext.cpp {
+  color: #f08cb0;
+  border-color: rgba(240, 140, 176, 0.35);
+}
+
 .tree__name {
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -1817,6 +1822,12 @@ html[data-theme="light"] .page-note { background: #f6f6f3; }
   color: var(--gold);
   border-left-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 7%, transparent);
+}
+
+.note-toc__empty {
+  font-size: 0.78rem;
+  color: var(--muted-2);
+  padding: 0.2rem 0 0.2rem 0.9rem;
 }
 
 .note-toc__back {

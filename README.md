@@ -14,7 +14,7 @@
 | 区块 | 内容 | 位置 |
 | --- | --- | --- |
 | 首屏 `#home` | 一句话介绍 + 三个入口 | `index.html` |
-| C++ 笔记 `#cpp` | 一个入口进到仓库页 `notes/`：按基础、排序、图、数据结构、树、数论分类，共 14 篇 | `notes/index.html` + `notes/{algo,cpp,math}/*.md` → `*.html` |
+| C++ 笔记 `#cpp` | 一个入口进到仓库页 `notes/`：按基础、排序、图、数据结构、树、数论、离散与组合、算法模板分类，共 33 篇（含 17 个模板） | `notes/index.html` + `notes/{algo,cpp,math,tpl}/*.md` → `*.html` |
 
 | Android `#android` | 左：作者的小工具（DailyTodo、HyperReplay）；右：关于 root（Magisk 模块、刷机救砖、root 折腾） | `index.html` |
 | Windows `#windows` | 单文件小工具（DailyTodo.exe 已上线，另外两张卡是占位） | `index.html` |
@@ -73,6 +73,18 @@ python -m http.server 8080     # 或 npx serve .
   源文件没动过就一个字都不改站内文件（站内版本有排版整理，不能被冲掉）；真的改过了才覆盖，旧版先备份到 `notes\.backup\`。
 - 参数：`-DryRun` 只看会改什么、`-Force` 强制覆盖、`-NoBuild` 只同步不构建、`-Push` 顺手提交推送。
 - 新建的 Markdown 想上站，先在脚本的 `$Map` 里加一条映射，再跑一次。
+
+## 模板分类（`notes/tpl/`）
+
+`E:\GitHub\My-codes\VS Code\算法\【模版】文件夹` 里的 17 个 C++ 模板是源：
+
+```powershell
+python tools/build-templates.py   # 读源 → 套订正 → 写 notes/tpl/<slug>.cpp 与 .md
+node tools/build-notes.mjs        # 再生成 notes/tpl/*.html
+python tools/validate.py
+```
+
+要加一个模板：在 `tools/build-templates.py` 的 `ITEMS` 里加一行（源文件名、slug、标题、老标题列表），重新跑上面三步，再到 `notes/index.html` 的「算法模板」区加一行 `.tree__row`。
 
 ## 三、写一篇新笔记
 

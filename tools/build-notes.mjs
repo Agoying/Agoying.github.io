@@ -87,13 +87,20 @@ function extractMath(src) {
 const MD_ALIASES = { '中国剩余定理.md': 'crt.html' };
 
 /** 原文里指向本地文件、或者手写锚点的链接，线上要么 404 要么点不动，这里统一修一遍 */
-function fixLocalLinks(html, ids) {
+function fixLocalLinks(html, ids, dir) {
   let out = html;
 
-  // 1. 指向同级 .cpp/.h 的链接（作者本地文件，没随笔记发布）
+  // 1. 指向同级 .cpp/.h 的链接：同目录下真的有这个文件就保留（可下载），否则改成不可点的引用
   out = out.replace(
-    /<a href="\.\/([^"]+\.(?:cpp|cc|cxx|h|hpp))"[^>]*>([\s\S]*?)<\/a>/g,
-    (_, file, text) => `<span class="xref" title="原文里的 ${file} 没有随笔记发布">${text}</span>`
+    /<a href="\.\/([^"]+\.(?:cpp|cc|cxx|h|hpp))"([^>]*)>([\s\S]*?)<\/a>/g,
+    (m, file, attrs, text) => {
+      let name = file;
+      try { name = decodeURIComponent(file); } catch {}
+      const there = dir && fs.existsSync(path.join(dir, name));
+      return there
+        ? `<a href="./${file}" download${attrs}>${text}</a>`
+        : `<span class="xref" title="原文里的 ${name} 没有随笔记发布">${text}</span>`;
+    }
   );
 
   // 2. 指向同级 .md 的链接：已发布的换成页面，否则转成不可点引用
@@ -171,7 +178,7 @@ function render(file) {
   html = restoreDetails(html, detailStore);
   const { body, toc } = withToc(html);
   const ids = new Set([...body.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
-  const fixedBody = fixLocalLinks(body, ids);
+  const fixedBody = fixLocalLinks(body, ids, path.dirname(file));
 
   const relDir = path.relative(NOTES, path.dirname(file)).split(path.sep).join('/');
   const base = path.basename(file, '.md');
@@ -194,6 +201,23 @@ function render(file) {
     'discrete-math': ['离散与组合', 'cat-discrete'],
     'permutation-combination': ['离散与组合', 'cat-discrete'],
     crt: ['数论', 'cat-nt'],
+    kmp: ['算法模板', 'cat-tpl'],
+    'sparse-table': ['算法模板', 'cat-tpl'],
+    'bit-point-add-range-sum': ['算法模板', 'cat-tpl'],
+    'bit-range-add-point-query': ['算法模板', 'cat-tpl'],
+    'bit-range-add-range-sum': ['算法模板', 'cat-tpl'],
+    'bit2d-range-add-range-sum': ['算法模板', 'cat-tpl'],
+    'binary-heap': ['算法模板', 'cat-tpl'],
+    'dijkstra-lite': ['算法模板', 'cat-tpl'],
+    dijkstra: ['算法模板', 'cat-tpl'],
+    kruskal: ['算法模板', 'cat-tpl'],
+    lca: ['算法模板', 'cat-tpl'],
+    'graph-traversal': ['算法模板', 'cat-tpl'],
+    'tree-diameter': ['算法模板', 'cat-tpl'],
+    'binary-tree-traversal': ['算法模板', 'cat-tpl'],
+    'graph-storage': ['算法模板', 'cat-tpl'],
+    'scc-kosaraju': ['算法模板', 'cat-tpl'],
+    'topological-sort': ['算法模板', 'cat-tpl'],
   };
   const [CATEGORY, CAT_ANCHOR] = CATEGORIES[base] || ['C++ 笔记', ''];
   const CAT_HREF = '/notes/' + (CAT_ANCHOR ? '#' + CAT_ANCHOR : '');
