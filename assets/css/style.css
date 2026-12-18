@@ -148,6 +148,29 @@ code {
 
 html[data-theme="light"] .grain { opacity: 0.025; }
 
+/* 卡冈图雅黑洞动态壁纸：垫在所有内容下面，金色网格与顶部打光仍盖在它上面 */
+.spacetime {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+html[data-theme="light"] .spacetime { display: none; }
+
+.spacetime--fallback {
+  background:
+    radial-gradient(46% 14% at 72% 48%, rgba(231, 200, 131, 0.38), transparent 70%),
+    radial-gradient(9% 16% at 72% 48%, #000 58%, transparent 62%),
+    radial-gradient(60% 60% at 72% 48%, rgba(60, 36, 12, 0.35), transparent 72%);
+}
+
+html[data-theme="light"] .spacetime--fallback { display: none; }
+
 /* 顶部一束极淡的光，像产品页的首屏打光 */
 body::before {
   content: "";
@@ -159,7 +182,7 @@ body::before {
   transform: translateX(-50%);
   background: radial-gradient(50% 50% at 50% 50%, var(--glow) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 /* 细网格，只在首屏附近可见，往下迅速淡出 */
