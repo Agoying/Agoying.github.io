@@ -38,6 +38,7 @@ const float R_OUT   = 7.40;
 const float R_SINK  = 1.05;
 const float DISK_T  = 0.075;
 const float GRAV    = 1.30;
+const float TILT    = 0.2967;   // 画面内整体倾斜 17°（逆时针，吸积盘左低右高）
 
 float hash3(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
@@ -95,17 +96,21 @@ vec3 diskEmission(vec3 pos, float t, vec3 rd) {
   prof *= 1.0 - smoothstep(R_OUT - 2.8, R_OUT, r);
 
   float ang = atan(pos.z, pos.x);
-  float a = ang - t * (2.4 / pow(r, 1.25));
+  // 环面整体绕暗影旋转（内圈快、外圈慢），角速度比之前快，转起来像土星的环
+  float a = ang - t * (3.6 / pow(r, 1.30));
   float ca = cos(a), sa = sin(a);
 
   // 丝状纹理：沿半径方向高频、沿角度方向低频 → 一圈圈细亮带
   float n1 = noise3(vec3(ca * 1.05, sa * 1.05, r * 6.5));
   float n2 = noise3(vec3(ca * 2.30 + 3.1, sa * 2.30, r * 15.0 + 7.7));
   float n3 = noise3(vec3(ca * 3.60 + 1.3, sa * 3.60, r * 29.0 + 2.9));
-  float n = n1 * 0.50 + n2 * 0.30 + n3 * 0.20;
+  // 沿环飞的小团块：角向频率高，转的时候能明显看见亮斑绕圈走
+  float n4 = noise3(vec3(ca * 5.20 + 1.7, sa * 5.20, r * 2.1 + 4.4));
+  float clump = smoothstep(0.40, 0.78, n4);
+  float n = n1 * 0.46 + n2 * 0.28 + n3 * 0.16 + n4 * 0.10;
   float streak = smoothstep(0.24, 0.72, n);
 
-  float b = prof * (0.14 + 2.35 * streak);
+  float b = prof * (0.14 + 2.35 * streak) * (0.78 + 0.55 * clump);
 
   vec3 vel = normalize(vec3(pos.z, 0.0, -pos.x));
   float dop = clamp(0.80 + 0.46 * dot(vel, -rd), 0.20, 1.70);
@@ -118,6 +123,9 @@ void main() {
   vec2 uv = (2.0 * gl_FragCoord.xy - uRes) / uRes.y;
   vec2 v = uv * uZoom + uOffset;
   v.x /= uStretch;
+  // 绕黑洞中心把整个画面转 TILT：吸积盘在屏幕上左低右高
+  float ct = cos(TILT), st = sin(TILT);
+  v = vec2(v.x * ct + v.y * st, -v.x * st + v.y * ct);
 
   vec3 ro = vec3(0.0, CAM_Y, -CAM);
   vec3 rd = normalize(vec3(v, FOCAL));
