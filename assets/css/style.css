@@ -564,7 +564,9 @@ html[data-theme="light"] .btn--primary:hover {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  background: color-mix(in srgb, var(--card) 60%, transparent);
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .hero__stats > div {
